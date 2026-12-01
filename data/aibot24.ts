@@ -19,7 +19,7 @@ export const productSlides = [
   { file: "dashboard-insights", title: "Analítica", description: "Explora etiquetas, información extraída y consultas a la base de conocimiento.", alt: "Pantalla real de analítica de conversaciones, etiquetas y consultas del agente." },
   { file: "conversations-inbox", title: "Conversaciones", description: "Consulta las interacciones y accede al contexto del chat y del CRM.", alt: "Buzón real de AIBot24 con conversaciones y accesos al chat y CRM." },
   { file: "product-console", title: "Tu espacio AIBot24", description: "Accede al portal conectado, a tus agentes y a las herramientas de gestión.", alt: "Pantalla de inicio real de AIBot24 dentro del portal de Bitrix24." },
-].map(({ file, ...slide }) => ({ ...slide, src: `/products/aibot24/${file}.webp`, width: 1305, height: 658 }));
+].map(({ file, ...slide }) => ({ ...slide, src: `/products/aibot24/${file}-demo.webp`, width: 1305, height: 658 }));
 
 export const agentSteps = [
   {

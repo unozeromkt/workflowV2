@@ -3,70 +3,84 @@
     "index": 1,
     "slug": "agent-identity",
     "description": "Identidad, perfil y horario operativo del agente",
-    "path": "/products/aibot24/agent-identity.webp",
+    "path": "/products/aibot24/agent-identity-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 102584,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/a23/4ddxlcbb9ym0h6mn9lbsl70bll2lj9vy/Captura%20desde%202026-09-09%2011-42-35.png"
+    "bytes": 72110,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/a23/4ddxlcbb9ym0h6mn9lbsl70bll2lj9vy/Captura%20desde%202026-09-09%2011-42-35.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 2,
     "slug": "dashboard-insights",
     "description": "Analítica de conversaciones, etiquetas y consultas a la base de conocimiento",
-    "path": "/products/aibot24/dashboard-insights.webp",
+    "path": "/products/aibot24/dashboard-insights-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 167818,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/c08/drgesb0a29xu5oze320c0rj4729ffah6/Captura%20desde%202026-09-09%2011-41-54.png"
+    "bytes": 99492,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/c08/drgesb0a29xu5oze320c0rj4729ffah6/Captura%20desde%202026-09-09%2011-41-54.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 3,
     "slug": "agent-instructions",
     "description": "Editor de instrucciones, comportamiento del agente y traspaso humano",
-    "path": "/products/aibot24/agent-instructions.webp",
+    "path": "/products/aibot24/agent-instructions-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 122652,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/d5c/0nrcs5uq3vbsh6j3w3w74upx1g52w4ru/Captura%20desde%202026-09-09%2011-43-23.png"
+    "bytes": 102910,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/d5c/0nrcs5uq3vbsh6j3w3w74upx1g52w4ru/Captura%20desde%202026-09-09%2011-43-23.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 4,
     "slug": "agent-integrations",
     "description": "Configuración de conocimiento y calendarios conectados",
-    "path": "/products/aibot24/agent-integrations.webp",
+    "path": "/products/aibot24/agent-integrations-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 114122,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/8bb/j88cks3dmgkzu05kopdtr8b611r1ftiu/Captura%20desde%202026-09-09%2012-39-46.png"
+    "bytes": 83772,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/8bb/j88cks3dmgkzu05kopdtr8b611r1ftiu/Captura%20desde%202026-09-09%2012-39-46.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 5,
     "slug": "dashboard-overview",
     "description": "Panel principal: filtros, conversaciones y citas agendadas",
-    "path": "/products/aibot24/dashboard-overview.webp",
+    "path": "/products/aibot24/dashboard-overview-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 151084,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/fc0/3jau3eyc9vk2y5dcu2k6s0zbw8h0gx22/Captura%20desde%202026-09-09%2011-41-30.png"
+    "bytes": 90896,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/fc0/3jau3eyc9vk2y5dcu2k6s0zbw8h0gx22/Captura%20desde%202026-09-09%2011-41-30.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 6,
     "slug": "product-console",
     "description": "Consola de inicio de AIBot24 con portal conectado y gestión de bots",
-    "path": "/products/aibot24/product-console.webp",
+    "path": "/products/aibot24/product-console-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 136596,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/495/0mofs8488y9q9nbuc9oflci35in8l5vw/Captura%20desde%202026-09-09%2011-41-05.png"
+    "bytes": 71548,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/495/0mofs8488y9q9nbuc9oflci35in8l5vw/Captura%20desde%202026-09-09%2011-41-05.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   },
   {
     "index": 7,
     "slug": "conversations-inbox",
     "description": "Listado de conversaciones con estado, cliente y acceso a chat y CRM",
-    "path": "/products/aibot24/conversations-inbox.webp",
+    "path": "/products/aibot24/conversations-inbox-demo.webp",
     "width": 1305,
     "height": 658,
-    "bytes": 132388,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/cb0/a7p2vi91js082gvmouoyf91cufqjjwx0/Captura%20desde%202026-09-09%2011-42-01.png"
+    "bytes": 97758,
+    "source": "https://util.bitrixsoft.com/upload/bx24vendor/cb0/a7p2vi91js082gvmouoyf91cufqjjwx0/Captura%20desde%202026-09-09%2011-42-01.png",
+    "edited": true,
+    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
   }
 ]

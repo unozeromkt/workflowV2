@@ -15,8 +15,8 @@ export const metadata: Metadata = {
   title: aibot24.title,
   description: aibot24.description,
   alternates: { canonical: "/productos/aibot24" },
-  openGraph: { title: aibot24.title, description: aibot24.description, url: "/productos/aibot24", locale: "es_ES", type: "website", images: [{ url: "/products/aibot24/dashboard-overview.webp", width: 1305, height: 658, alt: "Panel real de AIBot24 dentro de Bitrix24" }] },
-  twitter: { card: "summary_large_image", title: aibot24.title, description: aibot24.description, images: ["/products/aibot24/dashboard-overview.webp"] },
+  openGraph: { title: aibot24.title, description: aibot24.description, url: "/productos/aibot24", locale: "es_ES", type: "website", images: [{ url: "/products/aibot24/dashboard-overview-demo.webp", width: 1305, height: 658, alt: "Panel real de AIBot24 dentro de Bitrix24" }] },
+  twitter: { card: "summary_large_image", title: aibot24.title, description: aibot24.description, images: ["/products/aibot24/dashboard-overview-demo.webp"] },
 };
 
 function ShapeDivider({ reverse = false }: { reverse?: boolean }) {
@@ -70,7 +70,7 @@ export default function AIBot24Page() {
             <p>Un espacio para configurar agentes, conectar conocimiento y entender tus conversaciones. Explora la interfaz real.</p>
           </div>
           <ProductGallery slides={productSlides} />
-          <p className={styles.sourceNote}>Capturas publicadas en el <a href={aibot24.marketplace} target="_blank" rel="noopener noreferrer">Marketplace de Bitrix24</a>. Los datos mostrados pertenecen a esas capturas.</p>
+          <p className={styles.sourceNote}>Capturas de AIBot24 con nombres, empresas y avatares de ejemplo.</p>
         </div>
       </section>
 
@@ -93,7 +93,7 @@ export default function AIBot24Page() {
           <SectionHeading eyebrow="MUCHO MÁS QUE RESPONDER" title="Tu forma de vender. Su forma de trabajar." id="features-title" />
           <article className={styles.featureStory}>
             <div className={styles.storyVisual}>
-              <ProductMockup src="/products/aibot24/agent-instructions.webp" alt="Editor real de instrucciones y comportamiento del agente AIBot24." label="Instrucciones del agente" laptop />
+              <ProductMockup src="/products/aibot24/agent-instructions-demo.webp" alt="Editor real de instrucciones y comportamiento del agente AIBot24." label="Instrucciones del agente" laptop />
               <div className={styles.visualAnnotation}><BookOpen size={20} aria-hidden="true" /><span>El conocimiento de tu empresa,<br /><strong>en cada conversación.</strong></span></div>
             </div>
             <div className={styles.storyCopy}>
@@ -112,7 +112,7 @@ export default function AIBot24Page() {
               <ul className={styles.checkList}><li><Check aria-hidden="true" />Datos comerciales vinculados al CRM.</li><li><Check aria-hidden="true" />Conversaciones clasificadas con etiquetas.</li><li><Check aria-hidden="true" />Analítica para entender consultas y tendencias.</li></ul>
             </div>
             <div className={`${styles.storyVisual} ${styles.insightVisual}`}>
-              <ProductMockup src="/products/aibot24/dashboard-insights.webp" alt="Analítica real de AIBot24: etiquetas e información extraída de las conversaciones." label="Inteligencia conversacional" />
+              <ProductMockup src="/products/aibot24/dashboard-insights-demo.webp" alt="Analítica real de AIBot24: etiquetas e información extraída de las conversaciones." label="Inteligencia conversacional" />
               <div className={styles.visualAnnotation}><Activity size={20} aria-hidden="true" /><span>Más contexto.<br /><strong>Mejores conversaciones.</strong></span></div>
             </div>
           </article>
@@ -139,7 +139,7 @@ export default function AIBot24Page() {
           </div>
           <figure className={styles.integrationVisual}>
             <div className={styles.integrationBrands}><ProductMark compact /><Plus size={24} aria-hidden="true" /><span>Bitrix24<Clock3 size={20} aria-hidden="true" /></span></div>
-            <ProductMockup src="/products/aibot24/agent-integrations.webp" alt="Configuración real de las herramientas y calendarios de un agente AIBot24." label="Integraciones" />
+            <ProductMockup src="/products/aibot24/agent-integrations-demo.webp" alt="Configuración real de las herramientas y calendarios de un agente AIBot24." label="Integraciones" />
             <figcaption>Gestiona las herramientas de tu agente desde su panel.</figcaption>
           </figure>
         </div>

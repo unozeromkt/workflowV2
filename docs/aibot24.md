@@ -15,10 +15,10 @@ La cabecera exclusiva muestra una variante monocromática clara del logo, obteni
 ## Logo, capturas y mockups
 
 - `public/products/aibot24/logo.png` conserva intacto el PNG original adjuntado por el usuario. `ProductMark` mantiene el símbolo y la palabra; el encuadre CSS elimina únicamente margen visual. Solo la cabecera aplica el tratamiento monocromático: el logo conserva sus colores originales en los demás usos, incluido el arte del cierre. Se retiró la marca provisional con destellos.
-- Se incorporan siete capturas reales publicadas en la ficha del Marketplace: panel de actividad, identidad, instrucciones, integraciones, analítica, conversaciones y consola de inicio. Se almacenan en WebP con sus dimensiones originales de 1305 × 658; no se reconstruye su interfaz ni se añaden resultados ficticios.
+- Se incorporan siete capturas de la interfaz: panel de actividad, identidad, instrucciones, integraciones, analítica, conversaciones y consola de inicio. A petición del usuario se editaron las imágenes aportadas para sustituir identidades por nombres y empresas de ejemplo. Las versiones publicadas son los archivos `*-demo.webp`, de 1305 × 658. Los detalles de la edición se documentan en [capturas de demostración](./aibot24-capturas-demo.md).
 - [El inventario de activos](./aibot24-assets.json) conserva la ruta local, descripción, dimensiones, tamaño y URL oficial exacta de cada captura. El orden editorial de la galería está en `productSlides`, dentro de `data/aibot24.ts`.
-- `ProductMockup` añade marcos de navegador y portátil con CSS alrededor de las capturas originales. Los bloques de beneficios e integraciones muestran instrucciones, analítica y herramientas conectadas. La galería ofrece las siete vistas completas sin perspectiva y permite examinarlas en mayor tamaño. El video sustituye al mockup que aparecía en el hero de la versión anterior.
-- La nota junto a la galería aclara que los datos visibles pertenecen a las capturas publicadas. Esas cifras no se presentan como resultados obtenidos por clientes de esta landing.
+- `ProductMockup` añade marcos de navegador y portátil con CSS alrededor de las mismas capturas con identidades de ejemplo utilizadas en la galería. Los bloques de beneficios e integraciones muestran instrucciones, analítica y herramientas conectadas. La galería ofrece las siete vistas completas sin perspectiva y permite examinarlas en mayor tamaño. El video sustituye al mockup que aparecía en el hero de la versión anterior.
+- La nota junto a la galería aclara que los nombres, empresas y avatares son ejemplos. Las cifras de la interfaz no se presentan como resultados obtenidos por clientes de esta landing.
 
 ## Interacción y accesibilidad
 
@@ -42,7 +42,7 @@ Fuente oficial consultada el 1 de diciembre de 2026: [AIBot24 en Bitrix24 Market
 - Las instrucciones de instalación indican autorización de permisos, sincronización del portal y gestión de agentes desde el panel de AIBot24. Se pide revisar los permisos reales de la ficha.
 - El soporte coincide con los canales existentes de Workflow.
 
-Las fuentes visuales oficiales están documentadas en [aibot24-assets.json](./aibot24-assets.json). `marketplace-interface.webp` corresponde al activo de la primera versión; la nueva composición utiliza los nombres descriptivos del inventario.
+Las fuentes visuales oficiales y las rutas de las versiones editadas están documentadas en [aibot24-assets.json](./aibot24-assets.json). Se retiraron de los recursos públicos las capturas anteriores y el archivo sin uso `marketplace-interface.webp`.
 
 ## Video de presentación
 

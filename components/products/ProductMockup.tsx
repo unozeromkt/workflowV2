@@ -9,7 +9,7 @@ type MockupProps = {
   laptop?: boolean;
 };
 
-/** The frame is CSS; the screen is an unmodified, real product capture. */
+/** CSS device frame around a product capture edited to use demo identities. */
 export function ProductMockup({ src, alt, label, priority = false, laptop = false }: MockupProps) {
   return (
     <div className={laptop ? styles.laptopMockup : styles.browserMockup}>
