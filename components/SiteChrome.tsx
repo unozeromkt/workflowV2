@@ -9,15 +9,19 @@ import { services } from "@/data/site";
 const links = [
   { href: "/nosotros", label: "WE ARE" },
   { href: "/servicios", label: "Servicios", services: true },
+  { href: "/productos/aibot24", label: "AI & Herramientas" },
   { href: "/experiencia", label: "Experiencia" },
   { href: "/contacto", label: "Contacto" },
 ];
 
 const BITRIX_PROFILE = "https://www.bitrix24.co/partners/?ID=11605791";
+const isProductLanding = (pathname: string) => pathname.replace(/\/$/, "") === "/productos/aibot24";
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+
+  if (isProductLanding(pathname)) return null;
 
   return (
     <header className="site-header">
@@ -57,6 +61,8 @@ export function Header() {
 }
 
 export function Footer() {
+  const pathname = usePathname();
+  if (isProductLanding(pathname)) return null;
   return (
     <footer className="site-footer">
       <div className="footer-top">
@@ -72,7 +78,7 @@ export function Footer() {
         <nav className="footer-sitemap" aria-label="Mapa del sitio">
           <span className="footer-label">MAPA DEL SITIO</span>
           <div className="footer-links">
-            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
+            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/productos/aibot24">AIBot24 · AI & Herramientas</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
           </div>
           <div className="footer-service-links">
             {services.map((service) => <Link key={service.slug} href={`/servicios/${service.slug}`}>{service.title}</Link>)}
@@ -84,5 +90,7 @@ export function Footer() {
 }
 
 export function WhatsAppCTA() {
+  const pathname = usePathname();
+  if (isProductLanding(pathname)) return null;
   return <a className="whatsapp-float" href="https://wa.me/573005243896" target="_blank" rel="noreferrer" aria-label="Hablar con un especialista por WhatsApp"><MessageCircle size={22} /><span>Hablar con un especialista</span></a>;
 }

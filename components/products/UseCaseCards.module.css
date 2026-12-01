@@ -1,0 +1,175 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  --case-ink: #122b43;
+  --case-copy: #40566a;
+  --case-accent: #38c7ce;
+  --case-rule: #bed0dc;
+  --case-paper: #fff;
+  --case-tag: #fff9;
+  container: use-case / inline-size;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  grid-column: span 2;
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 2.2dvw, 2rem);
+  border: 1px solid var(--case-rule);
+  border-radius: 1rem;
+  color: var(--case-ink);
+  background: #f0f4f7;
+}
+
+.sector {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  min-block-size: 1.5rem;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .075em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.sector svg { flex: 0 0 auto; }
+
+.motif {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  block-size: 7.5rem;
+  margin-block: 1.125rem 1.5rem;
+  pointer-events: none;
+}
+
+.motif svg {
+  inline-size: min(100%, 15rem);
+  block-size: 100%;
+  overflow: visible;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.headline {
+  max-inline-size: 18ch;
+  font-size: clamp(1.5rem, 1.2rem + .6dvw, 1.875rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: 1.17;
+  text-wrap: balance;
+}
+
+.card .description {
+  margin-block-start: 1rem;
+  margin-block-end: 1.75rem;
+  color: var(--case-copy);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: auto 0 0;
+  padding: 1.125rem 0 0;
+  border-block-start: 1px solid var(--case-rule);
+  list-style: none;
+}
+
+.tags li {
+  padding: .375rem .625rem;
+  border-radius: .25rem;
+  background: var(--case-tag);
+  color: var(--case-ink);
+  font-size: .75rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.mainStroke { stroke: var(--case-ink); }
+.faintStroke { stroke: var(--case-rule); }
+.accentFill { fill: var(--case-accent); }
+.detailStroke { stroke: #12344b; stroke-width: 2; }
+.paperFill { fill: var(--case-paper); stroke: var(--case-ink); }
+
+.property {
+  --case-ink: #f2fbff;
+  --case-copy: #c9dbe8;
+  --case-rule: #38536b;
+  --case-tag: #ffffff10;
+  background: #0e2c48;
+  border-color: #0e2c48;
+}
+
+.property .sector { color: #75e2e4; }
+.property .motif { justify-content: center; }
+.property .headline { max-inline-size: 14ch; }
+
+.clinic {
+  --case-rule: #b0d6d5;
+  background: #e4f3f1;
+}
+
+.vehicle {
+  --case-rule: #c6d4e4;
+  --case-accent: #b9d7ee;
+  background: #eaf0f8;
+}
+
+.wide { grid-column: span 3; }
+.wide .headline { max-inline-size: 20ch; }
+
+.professional {
+  --case-rule: #c6d4dc;
+  --case-paper: #edf4f8;
+  --case-tag: #edf3f6;
+  background: #fff;
+}
+
+.contact {
+  --case-rule: #a8cbd3;
+  --case-paper: #f3fafb;
+  --case-accent: #8edcdb;
+  background: #d9ebee;
+}
+
+/* Wider cards put the decorative diagram beside the visible story. */
+@container use-case (min-width: 28rem) {
+  .wide .motif {
+    position: absolute;
+    inset-inline-end: 1.25rem;
+    inset-block-start: 4.25rem;
+    inline-size: 32%;
+    block-size: 9.375rem;
+    margin: 0;
+  }
+
+  .wide .headline {
+    max-inline-size: 66%;
+    margin-block-start: 1.875rem;
+  }
+
+  .wide .description { max-inline-size: 66%; }
+}
+
+@media (max-width: 68rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .card { grid-column: auto; }
+  .card:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 42rem) {
+  .grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .card:last-child { grid-column: auto; }
+  .card { padding: 1.5rem; }
+  .motif { block-size: 6.5rem; margin-block: 1rem 1.25rem; }
+  .headline { max-inline-size: 21ch; font-size: 1.75rem; }
+  .property .headline { max-inline-size: 16ch; }
+}

@@ -1,0 +1,73 @@
+.frame {
+  position: relative;
+  inline-size: 100%;
+  min-inline-size: 0;
+  aspect-ratio: 16 / 9;
+  overflow: clip;
+  border-radius: 16px;
+  background: #061322;
+  isolation: isolate;
+}
+
+.video {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: contain;
+  background: #061322;
+}
+
+.overlay { position: absolute; inset: 0; display: grid; place-items: center; }
+.poster { position: absolute; inset: 0; display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.shade { position: absolute; inset: 0; background: linear-gradient(180deg, #06132233 0%, #06132270 55%, #061322b3 100%); }
+.invitation { position: relative; display: grid; place-items: center; inline-size: 60px; block-size: 60px; }
+.ring { position: absolute; inset-block-start: 50%; inset-inline-start: 50%; border: 1px solid #9cf5f0; border-radius: 50%; background: #7ceae908; opacity: .28; transform: translate(-50%, -50%); pointer-events: none; }
+.ringOne { inline-size: 82px; block-size: 82px; }
+.ringTwo { inline-size: 110px; block-size: 110px; opacity: .2; }
+.ringThree { inline-size: 138px; block-size: 138px; opacity: .12; }
+.playButton {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 60px;
+  block-size: 60px;
+  padding: 0;
+  border: 1px solid #c7ffff80;
+  border-radius: 50%;
+  background: #55d9d540;
+  color: #fff;
+  box-shadow: 0 0 0 5px #36c8cf0d;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color .18s, box-shadow .18s;
+}
+.playButton:hover:not(:disabled) { background: #55d9d566; box-shadow: 0 0 0 7px #36c8cf1a; }
+.playButton:focus-visible { outline: 3px solid white; outline-offset: 7px; }
+.playButton:disabled { cursor: progress; background: #55d9d526; }
+.playIcon { margin-inline-start: 3px; }
+.motionButton { position: absolute; inset-inline-end: 10px; inset-block-start: 10px; display: none; align-items: center; gap: 6px; min-block-size: 44px; padding: 0 12px; border: 0; border-radius: 6px; background: #061322b3; color: #e6f3f6; font: inherit; font-size: .6875rem; cursor: pointer; touch-action: manipulation; }
+.motionButton:hover { background: #061322e6; }
+.motionButton:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.status { position: absolute; inset-inline: 1.25rem; inset-block-end: 1.25rem; max-inline-size: 34rem; margin: 0 auto; padding: .625rem .875rem; border-radius: 6px; background: #061322e6; color: white; text-align: center; font-size: .875rem; line-height: 1.5; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ring { inline-size: 138px; block-size: 138px; animation: invitationRipple 3.6s cubic-bezier(.2, .5, .4, 1) infinite; }
+  .ringTwo { animation-delay: -1.2s; }
+  .ringThree { animation-delay: -2.4s; }
+  .invitation[data-motion-paused="true"] .ring { animation-play-state: paused; }
+  .motionButton { display: inline-flex; }
+}
+
+@keyframes invitationRipple {
+  0% { transform: translate(-50%, -50%) scale(.45); opacity: 0; }
+  18% { opacity: .38; }
+  100% { transform: translate(-50%, -50%) scale(1.08); opacity: 0; }
+}
+
+@media (max-width: 480px) {
+  .frame { border-radius: 12px; }
+  .invitation,.playButton { inline-size: 56px; block-size: 56px; }
+  .motionButton { inset-inline-end: 6px; inset-block-start: 6px; padding-inline: 9px; font-size: .625rem; }
+  .status { inset-inline: .625rem; inset-block-end: .625rem; padding: .375rem .625rem; font-size: .75rem; }
+}

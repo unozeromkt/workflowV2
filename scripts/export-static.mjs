@@ -22,6 +22,7 @@ const routes = [
   ...serviceSlugs.map((slug) => `/servicios/${slug}`),
   "/experiencia",
   "/contacto",
+  "/productos/aibot24",
 ];
 
 const redirects = new Map([["/metodologia", "/nosotros#metodologia"]]);
