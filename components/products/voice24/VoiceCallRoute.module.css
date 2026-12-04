@@ -1,0 +1,90 @@
+.example {
+  --route-ink: #061322;
+  --route-panel: #0c2438;
+  --route-cyan: #4bdbef;
+  --route-text: #eef7fb;
+  --route-muted: #afc4d1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  color: var(--route-text);
+  background: var(--route-ink);
+  border: 1px solid #29465a;
+  border-radius: 24px;
+  box-shadow: 0 20px 50px #06132212;
+  overflow: clip;
+  text-align: start;
+  color-scheme: dark;
+}
+
+.menu, .destination { min-inline-size: 0; padding: clamp(1.5rem, 3vw, 2.75rem); }
+.menu { display: flex; flex-direction: column; justify-content: center; }
+.exampleLabel { align-self: flex-start; margin: 0 0 2rem; padding: .45rem .65rem; border: 1px solid #3b586a; border-radius: 5px; color: #c4d7e2; font-size: .625rem; font-weight: 650; letter-spacing: .12em; line-height: 1.4; }
+.menuHeading { display: flex; align-items: center; gap: 1rem; }
+.phoneIcon { display: grid; place-items: center; flex: 0 0 54px; block-size: 54px; border: 1px solid #4bdbef50; border-radius: 15px; background: #4bdbef0f; color: var(--route-cyan); }
+.eyebrow { margin: 0 0 .5rem; color: var(--route-cyan); font-size: .625rem; font-weight: 650; letter-spacing: .13em; line-height: 1.6; }
+.menuHeading h3 { margin: 0; color: var(--route-text); font-size: clamp(1.125rem, 1.6vw, 1.375rem); font-weight: 650; line-height: 1.3; letter-spacing: -.02em; }
+.greeting { margin: 1.75rem 0; max-inline-size: 28ch; color: #d7e4ec; font-size: clamp(1.125rem, 1.8vw, 1.5rem); font-weight: 400; line-height: 1.55; letter-spacing: -.015em; }
+.greeting strong { color: var(--route-text); font-weight: 650; }
+.choices { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+.choices legend { padding: 0; margin-block-end: .75rem; color: var(--route-muted); font-size: .75rem; line-height: 1.5; }
+.choiceGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .625rem; min-block-size: 64px; min-inline-size: 0; padding: .75rem; border: 1px solid #3b586a; border-radius: 11px; background: #0c243866; cursor: pointer; touch-action: manipulation; }
+.choice:hover { border-color: #79aabd; }
+.choice[data-selected="true"] { border-color: var(--route-cyan); background: #12364a; }
+.choice:has(input:focus-visible) { outline: 3px solid #ffffff; outline-offset: 4px; }
+.choice input { inline-size: 18px; block-size: 18px; flex-shrink: 0; margin: 0; accent-color: var(--route-cyan); cursor: pointer; }
+.choice input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.digit { display: grid; place-items: center; min-inline-size: 30px; min-block-size: 30px; color: var(--route-cyan); border: 1px solid #4bdbef35; border-radius: 7px; font-size: 1.125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.areaName { color: var(--route-text); font-size: .875rem; font-weight: 600; line-height: 1.4; }
+.note { margin: 1rem 0 0; color: var(--route-muted); font-size: .6875rem; line-height: 1.6; }
+
+.destination { display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at 90% 0%, #4bdbef0e, transparent 65%), var(--route-panel); border-inline-start: 1px solid #29465a; }
+.destination > .eyebrow { margin-block-end: 1.5rem; }
+.queue { display: flex; align-items: center; gap: .875rem; padding: 1.125rem; border: 1px solid #4bdbef60; border-radius: 12px; background: #092133; }
+.step { display: grid; place-items: center; flex: 0 0 28px; inline-size: 28px; block-size: 28px; color: #b5cdd9; border: 1px solid #426278; border-radius: 50%; font-size: .625rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.detail { display: block; color: var(--route-muted); font-size: .625rem; font-weight: 650; letter-spacing: .09em; line-height: 1.5; }
+.queue h3 { margin: .3rem 0 0; color: var(--route-text); font-size: 1.5rem; line-height: 1.2; letter-spacing: -.025em; font-weight: 650; }
+.queueIcon { margin-inline-start: auto; color: var(--route-cyan); }
+.connector { display: flex; flex-direction: column; align-items: center; padding-block: .5rem; color: #6dbdcf; }
+.connector > span { inline-size: 1px; block-size: 16px; background: #6dbdcf; }
+.extensionsHeading { display: flex; align-items: center; gap: .75rem; margin-block-end: .875rem; }
+.extensions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .875rem; }
+.extension { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .75rem; padding: 1rem; background: #06132285; border: 1px solid #345468; border-radius: 11px; }
+.extension > svg { color: var(--route-cyan); }
+.extensionNumber { display: flex; align-items: baseline; gap: .375rem; color: var(--route-text); font-size: 1.375rem; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -.025em; }
+.extensionNumber small { color: var(--route-muted); font-size: .5625rem; font-weight: 500; letter-spacing: .05em; }
+.advisor { grid-column: 1 / -1; color: #c6dae4; font-size: .8125rem; line-height: 1.4; }
+.explanation { margin: 1.25rem 0 0; color: #bcd1dc; font-size: .8125rem; line-height: 1.65; }
+.selectionStatus { margin: .875rem 0 0; padding-block-start: .875rem; border-block-start: 1px solid #345468; color: var(--route-cyan); font-size: .6875rem; line-height: 1.5; font-weight: 550; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .choice { transition: background-color .16s ease, border-color .16s ease; }
+}
+
+@media (max-width: 900px) and (min-width: 701px) {
+  .choice { grid-template-columns: auto 1fr; }
+  .choice input { grid-column: 2; grid-row: 1; justify-self: end; }
+  .areaName { grid-column: 1 / -1; grid-row: 2; }
+  .extension { padding: .875rem .75rem; gap: .5rem; }
+  .extensionNumber { font-size: 1.125rem; }
+}
+
+@media (max-width: 700px) {
+  .example { grid-template-columns: 1fr; border-radius: 18px; }
+  .menu, .destination { padding: 1.5rem; }
+  .destination { border-inline-start: 0; border-block-start: 1px solid #29465a; }
+  .exampleLabel { margin-block-end: 1.5rem; }
+  .greeting { max-inline-size: 34ch; }
+}
+
+@media (max-width: 370px) {
+  .menu, .destination { padding: 1.125rem; }
+  .choice { grid-template-columns: auto 1fr; gap: .5rem; padding: .625rem; }
+  .choice input { grid-column: 2; grid-row: 1; justify-self: end; }
+  .areaName { grid-column: 1 / -1; grid-row: 2; }
+  .digit { min-inline-size: 24px; }
+  .areaName { font-size: .8125rem; }
+  .extensions { gap: .625rem; }
+  .extension { padding: .75rem; gap: .5rem; }
+  .extensionNumber { font-size: 1.125rem; }
+}

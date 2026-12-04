@@ -15,7 +15,7 @@ const links = [
 ];
 
 const BITRIX_PROFILE = "https://www.bitrix24.co/partners/?ID=11605791";
-const isProductLanding = (pathname: string) => ["/productos/aibot24", "/productos/wapp24"].includes(pathname.replace(/\/$/, ""));
+const isProductLanding = (pathname: string) => ["/productos/aibot24", "/productos/wapp24", "/productos/voice24"].includes(pathname.replace(/\/$/, ""));
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -53,6 +53,7 @@ export function Header() {
               <div>
                 <Link href="/productos/aibot24" onClick={() => setOpen(false)}>AIBot24 · Agentes de IA<ArrowUpRight size={15} aria-hidden="true" /></Link>
                 <Link href="/productos/wapp24" onClick={() => setOpen(false)}>WApp24 · WhatsApp y CRM<ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/productos/voice24" onClick={() => setOpen(false)}>Voice24 · Telefonía cloud<ArrowUpRight size={15} aria-hidden="true" /></Link>
               </div>
             </div>
           </div>
@@ -89,7 +90,7 @@ export function Footer() {
         <nav className="footer-sitemap" aria-label="Mapa del sitio">
           <span className="footer-label">MAPA DEL SITIO</span>
           <div className="footer-links">
-            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/productos/aibot24">AIBot24 · Agentes de IA</Link><Link href="/productos/wapp24">WApp24 · WhatsApp y CRM</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
+            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/productos/aibot24">AIBot24 · Agentes de IA</Link><Link href="/productos/wapp24">WApp24 · WhatsApp y CRM</Link><Link href="/productos/voice24">Voice24 · Telefonía cloud</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
           </div>
           <div className="footer-service-links">
             {services.map((service) => <Link key={service.slug} href={`/servicios/${service.slug}`}>{service.title}</Link>)}

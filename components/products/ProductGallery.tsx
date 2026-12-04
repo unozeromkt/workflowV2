@@ -125,7 +125,7 @@ export function ProductGallery({ slides, productName = "AIBot24", compact = fals
   }, [slides, nearestSlide]);
 
   function openImage() {
-    setExpanded(nearestSlide());
+    setExpanded(pendingTarget.current ?? nearestSlide());
     setZoomed(false);
     dialog.current?.showModal();
     closeButton.current?.focus({ preventScroll: true });

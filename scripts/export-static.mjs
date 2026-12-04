@@ -24,6 +24,7 @@ const routes = [
   "/contacto",
   "/productos/aibot24",
   "/productos/wapp24",
+  "/productos/voice24",
 ];
 
 const redirects = new Map([["/metodologia", "/nosotros#metodologia"]]);

@@ -22,6 +22,25 @@ async function htmlFor(pathname) {
   return response.text();
 }
 
+test("Voice24 requests product access and scopes the AI tariff correctly", async () => {
+  const html = await htmlFor("/productos/voice24");
+  assert.match(html, /Solicitar acceso a Voice24/);
+  assert.match(html, /https:\/\/wa\.me\/573005243896\?text=[^\"]*Voice24/);
+  assert.match(html, /0,025/);
+  assert.match(html, /Solo el componente de IA/);
+  assert.doesNotMatch(html, /Instalar Voice24|workflow\.bitrix24\.es\/marketplace/);
+  assert.doesNotMatch(html, /class="site-header"|class="site-footer"/);
+  assert.match(html, /aria-label="Reproducir video de Voice24"/);
+  assert.match(html, /src="\/products\/voice24\/voice24-explainer-es\.mp4"/);
+  assert.match(html, /poster="\/products\/voice24\/voice24-video-poster\.webp"/);
+  assert.doesNotMatch(html.match(/<video\b[^>]*>/)?.[0] ?? "", /autoplay/i);
+  for (const file of ["home", "numbers", "pbx", "voice-ai", "history"]) {
+    const path = `/products/voice24/${file}.webp`;
+    assert.ok(html.includes(path), `Missing product capture: ${file}`);
+    assert.equal(existsSync(join(process.cwd(), "public", path)), true);
+  }
+});
+
 test("server-renders the updated home experience", async () => {
   const html = await htmlFor("/");
   assert.match(html, /<title>Workflow International \| Soluciones integrales con IA<\/title>/);
