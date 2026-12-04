@@ -9,13 +9,13 @@ import { services } from "@/data/site";
 const links = [
   { href: "/nosotros", label: "WE ARE" },
   { href: "/servicios", label: "Servicios", services: true },
-  { href: "/productos/aibot24", label: "AI & Herramientas" },
+  { href: "/productos/aibot24", label: "AI & Herramientas", products: true },
   { href: "/experiencia", label: "Experiencia" },
   { href: "/contacto", label: "Contacto" },
 ];
 
 const BITRIX_PROFILE = "https://www.bitrix24.co/partners/?ID=11605791";
-const isProductLanding = (pathname: string) => pathname.replace(/\/$/, "") === "/productos/aibot24";
+const isProductLanding = (pathname: string) => ["/productos/aibot24", "/productos/wapp24"].includes(pathname.replace(/\/$/, ""));
 
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -42,6 +42,17 @@ export function Header() {
                     {service.title}<ArrowUpRight size={15} />
                   </Link>
                 ))}
+              </div>
+            </div>
+          </div>
+        ) : link.products ? (
+          <div className="nav-services" key={link.href}>
+            <Link href={link.href} onClick={() => setOpen(false)}>{link.label}<ChevronDown size={14} aria-hidden="true" /></Link>
+            <div className="mega-menu product-menu">
+              <p>HERRAMIENTAS PARA BITRIX24</p>
+              <div>
+                <Link href="/productos/aibot24" onClick={() => setOpen(false)}>AIBot24 · Agentes de IA<ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/productos/wapp24" onClick={() => setOpen(false)}>WApp24 · WhatsApp y CRM<ArrowUpRight size={15} aria-hidden="true" /></Link>
               </div>
             </div>
           </div>
@@ -78,7 +89,7 @@ export function Footer() {
         <nav className="footer-sitemap" aria-label="Mapa del sitio">
           <span className="footer-label">MAPA DEL SITIO</span>
           <div className="footer-links">
-            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/productos/aibot24">AIBot24 · AI & Herramientas</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
+            <Link href="/nosotros">WE ARE</Link><Link href="/servicios">Servicios</Link><Link href="/productos/aibot24">AIBot24 · Agentes de IA</Link><Link href="/productos/wapp24">WApp24 · WhatsApp y CRM</Link><Link href="/experiencia">Experiencia</Link><Link href="/contacto">Contacto</Link>
           </div>
           <div className="footer-service-links">
             {services.map((service) => <Link key={service.slug} href={`/servicios/${service.slug}`}>{service.title}</Link>)}

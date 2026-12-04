@@ -13,7 +13,7 @@ export type ProductSlide = {
   height: number;
 };
 
-export function ProductGallery({ slides }: { slides: ProductSlide[] }) {
+export function ProductGallery({ slides, productName = "AIBot24", compact = false }: { slides: ProductSlide[]; productName?: string; compact?: boolean }) {
   const id = useId();
   const trackId = `${id}-track`;
   const selectId = `${id}-select`;
@@ -140,10 +140,10 @@ export function ProductGallery({ slides }: { slides: ProductSlide[] }) {
   const expandedSlide = slides[Math.min(expanded, slides.length - 1)];
 
   return (
-    <section className={styles.gallery} aria-label="Explora las pantallas de AIBot24" aria-roledescription="carrusel">
+    <section className={`${styles.gallery} ${compact ? styles.fitViewport : ""}`} aria-label={`Explora las pantallas de ${productName}`} aria-roledescription="carrusel">
       <div className={styles.console}>
         <div className={styles.toolbar}>
-          <div className={styles.appLabel}><span>AIBot24</span><span>/ EXPLORA EL PRODUCTO</span></div>
+          <div className={styles.appLabel}><span>{productName}</span><span>/ EXPLORA EL PRODUCTO</span></div>
           <div className={styles.controls}>
             <span className={styles.count} aria-hidden="true">{String(active + 1).padStart(2, "0")}<span> / {String(slides.length).padStart(2, "0")}</span></span>
             <button type="button" className={styles.arrowButton} aria-label="Captura anterior" aria-controls={trackId} aria-disabled={active === 0} onClick={() => goRelative(-1)}><ChevronLeft size={20} aria-hidden="true" /></button>
@@ -167,7 +167,7 @@ export function ProductGallery({ slides }: { slides: ProductSlide[] }) {
 
           <div className={styles.sidebar}>
             <div className={styles.caption}><h3>{currentSlide.title}</h3><p>{currentSlide.description}</p></div>
-            <nav className={styles.markers} aria-label="Seleccionar pantalla de AIBot24">
+            <nav className={styles.markers} aria-label={`Seleccionar pantalla de ${productName}`}>
               {slides.map((slide, index) => <button type="button" key={slide.src} aria-current={active === index ? "true" : undefined} aria-controls={trackId} aria-label={`Ver ${slide.title}, captura ${index + 1} de ${slides.length}`} onClick={() => goTo(index)}><span className={styles.markerNumber} aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><span>{slide.title}</span><ChevronRight className={styles.markerArrow} size={15} aria-hidden="true" /></button>)}
             </nav>
             <div className={styles.compactSelector}>
@@ -186,7 +186,7 @@ export function ProductGallery({ slides }: { slides: ProductSlide[] }) {
 
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={dialogTitleId} onClose={() => zoomTrigger.current?.focus({ preventScroll: true })}>
         <div className={styles.dialogToolbar}>
-          <div><span>AIBOT24 · VISTA AMPLIADA</span><h3 id={dialogTitleId}>{expandedSlide.title}</h3></div>
+          <div><span>{productName.toUpperCase()} · VISTA AMPLIADA</span><h3 id={dialogTitleId}>{expandedSlide.title}</h3></div>
           <div className={styles.dialogActions}>
             <button type="button" className={styles.zoomButton} onClick={() => setZoomed(!zoomed)} aria-pressed={zoomed}>{zoomed ? <Minimize2 size={18} aria-hidden="true" /> : <Maximize2 size={18} aria-hidden="true" />}<span>{zoomed ? "Ajustar a pantalla" : "Ver a tamaño real"}</span></button>
             <button ref={closeButton} type="button" className={styles.closeButton} aria-label="Cerrar imagen ampliada" onClick={closeImage}><X size={22} aria-hidden="true" /></button>

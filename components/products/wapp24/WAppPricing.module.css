@@ -1,0 +1,153 @@
+.pricing {
+  max-inline-size: 1060px;
+  margin-inline: auto;
+}
+
+.periodField {
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+  margin: 0 auto 2.5rem;
+  text-align: center;
+}
+
+.periodField legend {
+  inline-size: 100%;
+  margin-block-end: .875rem;
+  color: #435b68;
+  font-size: .75rem;
+  font-weight: 650;
+  letter-spacing: .06em;
+}
+
+.periodOptions {
+  display: inline-grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  inline-size: min(100%, 520px);
+  gap: .25rem;
+  padding: .375rem;
+  border: 1px solid #bacbd0;
+  border-radius: 11px;
+  background: #dfe8e9;
+}
+
+.periodOption {
+  position: relative;
+  display: flex;
+  min-inline-size: 0;
+  cursor: pointer;
+  isolation: isolate;
+}
+
+.periodOption input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.optionContent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  gap: .375rem;
+  inline-size: 100%;
+  min-block-size: 48px;
+  padding: .625rem .75rem;
+  color: #3c5562;
+  border-radius: 7px;
+  font-size: .8125rem;
+  font-weight: 650;
+  line-height: 1.3;
+  transition: background .18s, color .18s, box-shadow .18s;
+  pointer-events: none;
+}
+
+.periodOption:hover .optionContent { background: #f3faf877; }
+.periodOption input:checked + .optionContent { background: #061d26; color: white; box-shadow: 0 2px 4px #061d2614; }
+.periodOption input:focus-visible + .optionContent { outline: 3px solid #11718b; outline-offset: 4px; }
+.discount { color: #086242; font-size: .6875rem; font-weight: 750; }
+.periodOption input:checked + .optionContent .discount { color: #79e6b6; }
+
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  --plan-accent: #08769a;
+  --plan-muted: #506371;
+  --plan-line: #d5e0e6;
+  --product-primary: #0a607d;
+  --product-on-primary: white;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 3.2dvw, 3rem);
+  border: 1px solid #b6cbd2;
+  border-radius: 12px;
+  background: white;
+  color: #061322;
+  box-shadow: 0 14px 45px #09273408;
+}
+
+.metaCard { border-block-start: 4px solid #27bce9; }
+.qrCard {
+  --plan-accent: #73e9b4;
+  --plan-muted: #b9cdd3;
+  --plan-line: #33505a;
+  --product-primary: #97edc5;
+  --product-on-primary: #092b25;
+  background: radial-gradient(ellipse at 100% 0, #12584970, transparent 60%), #08202a;
+  color: white;
+  border-color: #1f4a4b;
+  border-block-start: 4px solid #45d994;
+}
+
+.planTop { display: flex; align-items: center; gap: .875rem; }
+.planIcon { display: grid; place-items: center; inline-size: 48px; block-size: 48px; background: #e8f7fc; color: var(--plan-accent); border-radius: 10px; }
+.qrCard .planIcon { background: #86edbe14; }
+.planLabel { color: var(--plan-accent); font-size: .6875rem; font-weight: 750; letter-spacing: .1em; }
+.card h3 { margin-block: 1.5rem .875rem; font-size: clamp(1.625rem, 1rem + 1.4dvw, 2.125rem); font-weight: 650; letter-spacing: -.04em; line-height: 1.15; }
+.card .description { max-inline-size: 360px; color: var(--plan-muted); font-size: .9375rem; line-height: 1.75; }
+.priceBlock { padding-block: 1.75rem; border-block-end: 1px solid var(--plan-line); }
+.price { display: flex; flex-wrap: wrap; align-items: center; gap: .875rem; }
+.price > strong { font-size: clamp(3.75rem, 5dvw, 4.75rem); font-weight: 650; letter-spacing: -.07em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.price > span { color: var(--plan-muted); font-size: .875rem; line-height: 1.5; }
+.price small { display: block; font-size: .75rem; }
+.originalPrice { color: var(--plan-muted); font-size: 1.125rem; }
+.card .billingTotal { min-block-size: 2.75em; max-inline-size: 360px; margin-block-start: .75rem; color: var(--plan-muted); font-size: .8125rem; line-height: 1.65; }
+.billingTotal strong { color: inherit; font-weight: 700; white-space: nowrap; }
+.features { display: grid; gap: .875rem; padding: 0; margin-block: 1.75rem 2rem; list-style: none; font-size: .9375rem; line-height: 1.6; }
+.features li { display: flex; align-items: flex-start; gap: .625rem; }
+.features svg { margin-block-start: 3px; color: var(--plan-accent); flex-shrink: 0; }
+.cta { margin-block-start: auto; }
+.cta > a { inline-size: 100%; }
+.cta > a:focus-visible { outline-color: var(--plan-accent); }
+.card .cta > p { margin-block-start: .875rem; color: var(--plan-muted); font-size: .6875rem; text-align: center; }
+.agreementNote { display: flex; align-items: flex-start; justify-content: center; gap: .625rem; max-inline-size: 720px; margin: 1.75rem auto 0; color: #4d6370; font-size: .8125rem; line-height: 1.65; }
+.agreementNote svg { flex-shrink: 0; margin-block-start: 2px; }
+.srOnly { position: absolute; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px; overflow: clip; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 700px) {
+  .plans { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  .card { padding: 1.75rem; }
+  .periodOptions { gap: .125rem; padding: .25rem; }
+  .optionContent { padding-inline: .5rem; min-block-size: 56px; }
+  .agreementNote { padding-inline: .5rem; }
+}
+
+@media (max-width: 380px) {
+  .card { padding: 1.5rem; }
+  .optionContent { font-size: .75rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .optionContent { transition: none; }
+}
