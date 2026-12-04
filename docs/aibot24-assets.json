@@ -1,86 +1,139 @@
 [
   {
     "index": 1,
-    "slug": "agent-identity",
-    "description": "Identidad, perfil y horario operativo del agente",
-    "path": "/products/aibot24/agent-identity-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 72110,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/a23/4ddxlcbb9ym0h6mn9lbsl70bll2lj9vy/Captura%20desde%202026-09-09%2011-42-35.png",
+    "slug": "communication-hub-v2",
+    "description": "Consola de comunicación con agentes de voz y chat",
+    "path": "/products/aibot24/communication-hub-v2.webp",
+    "width": 1655,
+    "height": 950,
+    "bytes": 154178,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-3124f45d-67bc-4c74-8ba8-db4f7204e6e5.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 2688,
+      "height": 1544
+    },
     "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "editNote": "Nombres de agentes sustituidos por Agente de Voz, Agente de Ventas, Agente de Soporte y Asistente Demo.",
+    "processing": "Built-in image_gen text-localization edit; Sharp WebP optimization",
+    "usage": [
+      "carrusel:1",
+      "comunicacion",
+      "metadatos-sociales"
+    ]
   },
   {
     "index": 2,
-    "slug": "dashboard-insights",
-    "description": "Analítica de conversaciones, etiquetas y consultas a la base de conocimiento",
-    "path": "/products/aibot24/dashboard-insights-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 99492,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/c08/drgesb0a29xu5oze320c0rj4729ffah6/Captura%20desde%202026-09-09%2011-41-54.png",
+    "slug": "agent-workspace-v2",
+    "description": "Configuración de instrucciones, identidad, horario y herramientas del agente",
+    "path": "/products/aibot24/agent-workspace-v2.webp",
+    "width": 1648,
+    "height": 954,
+    "bytes": 233996,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-458d9fc0-f971-4b1d-bd78-33ac556f6e5e.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 2674,
+      "height": 1548
+    },
     "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "editNote": "Nombre del agente sustituido por Asistente Demo y referencias a su empresa por Empresa Demo.",
+    "processing": "Built-in image_gen text-localization edit; Sharp WebP optimization",
+    "usage": [
+      "carrusel:2",
+      "historia-configuracion"
+    ]
   },
   {
     "index": 3,
-    "slug": "agent-instructions",
-    "description": "Editor de instrucciones, comportamiento del agente y traspaso humano",
-    "path": "/products/aibot24/agent-instructions-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 102910,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/d5c/0nrcs5uq3vbsh6j3w3w74upx1g52w4ru/Captura%20desde%202026-09-09%2011-43-23.png",
-    "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "slug": "follow-up-v2",
+    "description": "Reglas de seguimiento por inactividad conectadas al embudo CRM",
+    "path": "/products/aibot24/follow-up-v2.webp",
+    "width": 2000,
+    "height": 1152,
+    "bytes": 113700,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-7ac010ff-829a-49a6-bea8-bf5a5596f1a4.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 2674,
+      "height": 1540
+    },
+    "edited": false,
+    "editNote": "Contenido original conservado; solo optimización WebP.",
+    "processing": "Original screenshot; Sharp WebP optimization only",
+    "usage": [
+      "carrusel:3",
+      "integracion-bitrix24"
+    ]
   },
   {
     "index": 4,
-    "slug": "agent-integrations",
-    "description": "Configuración de conocimiento y calendarios conectados",
-    "path": "/products/aibot24/agent-integrations-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 83772,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/8bb/j88cks3dmgkzu05kopdtr8b611r1ftiu/Captura%20desde%202026-09-09%2012-39-46.png",
-    "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "slug": "metrics-dashboard-v2",
+    "description": "Panel de indicadores y acceso al Analista de Métricas",
+    "path": "/products/aibot24/metrics-dashboard-v2.webp",
+    "width": 2000,
+    "height": 1154,
+    "bytes": 183238,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-a4e562d1-882b-4a7b-9a7e-aec791ee2ac7.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 2668,
+      "height": 1540
+    },
+    "edited": false,
+    "editNote": "Contenido original conservado; solo optimización WebP.",
+    "processing": "Original screenshot; Sharp WebP optimization only",
+    "usage": [
+      "carrusel:4"
+    ]
   },
   {
     "index": 5,
-    "slug": "dashboard-overview",
-    "description": "Panel principal: filtros, conversaciones y citas agendadas",
-    "path": "/products/aibot24/dashboard-overview-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 90896,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/fc0/3jau3eyc9vk2y5dcu2k6s0zbw8h0gx22/Captura%20desde%202026-09-09%2011-41-30.png",
+    "slug": "conversation-monitor-v2",
+    "description": "Monitor de conversaciones y acceso al historial de llamadas",
+    "path": "/products/aibot24/conversation-monitor-v2.webp",
+    "width": 1647,
+    "height": 955,
+    "bytes": 170520,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-c848b9e0-756a-4818-a931-8e18fa81b48e.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 2668,
+      "height": 1546
+    },
     "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "editNote": "Contactos, empresa, saludos y etiquetas de agente sustituidos por ejemplos; todos los teléfonos visibles dicen Teléfono de ejemplo.",
+    "processing": "Built-in image_gen text-localization edit; Sharp WebP optimization",
+    "usage": [
+      "carrusel:5",
+      "historia-contexto-crm"
+    ]
   },
   {
     "index": 6,
-    "slug": "product-console",
-    "description": "Consola de inicio de AIBot24 con portal conectado y gestión de bots",
-    "path": "/products/aibot24/product-console-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 71548,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/495/0mofs8488y9q9nbuc9oflci35in8l5vw/Captura%20desde%202026-09-09%2011-41-05.png",
-    "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
-  },
-  {
-    "index": 7,
-    "slug": "conversations-inbox",
-    "description": "Listado de conversaciones con estado, cliente y acceso a chat y CRM",
-    "path": "/products/aibot24/conversations-inbox-demo.webp",
-    "width": 1305,
-    "height": 658,
-    "bytes": 97758,
-    "source": "https://util.bitrixsoft.com/upload/bx24vendor/cb0/a7p2vi91js082gvmouoyf91cufqjjwx0/Captura%20desde%202026-09-09%2011-42-01.png",
-    "edited": true,
-    "editNote": "Nombres y empresas de ejemplo; avatares de clientes sustituidos por iconos genéricos mediante edición de imágenes."
+    "slug": "metrics-analyst-v2",
+    "description": "Analista de Métricas: consultas en lenguaje natural y gráficos dinámicos",
+    "path": "/products/aibot24/metrics-analyst-v2.webp",
+    "width": 958,
+    "height": 1278,
+    "bytes": 93000,
+    "source": "/var/folders/cq/r1wjbv8j3s96_yxfnhhrdk2c0000gn/T/codex-clipboard-d17ac815-2010-4a8a-b287-b768421e6a9b.png",
+    "sourceType": "user-provided-screenshot",
+    "receivedOn": "2026-12-04",
+    "sourceDimensions": {
+      "width": 958,
+      "height": 1278
+    },
+    "edited": false,
+    "editNote": "Contenido y resolución originales conservados; solo optimización WebP.",
+    "processing": "Original screenshot; Sharp WebP optimization only",
+    "usage": [
+      "seccion-analista"
+    ]
   }
 ]

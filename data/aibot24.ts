@@ -1,25 +1,32 @@
-// Capabilities and base prices checked against the Spanish Marketplace listing.
+// Existing capabilities/prices: Marketplace. Voice and analyst: user-supplied product evidence.
 // See docs/aibot24.md for sources and media details.
 export const aibot24 = {
   name: "AIBot24",
   marketplace: "https://www.bitrix24.es/apps/app/workflow.aibot24_prod/?moved_from=US",
-  title: "AIBot24 — Agentes de IA para Bitrix24 CRM",
-  description: "Automatiza la atención, cualifica prospectos y facilita el agendamiento con AIBot24, el agente de IA para Bitrix24 CRM.",
+  title: "AIBot24 — Voz, chat y analítica con IA para Bitrix24",
+  description: "Unifica agentes de voz y chat, seguimiento inteligente y telefonía cloud en Bitrix24. Consulta tus indicadores en lenguaje natural con el Analista de Métricas.",
   video: {
     src: "/products/aibot24/explainer-es.mp4",
     poster: "/products/aibot24/explainer-poster.jpg",
   },
 };
 
+export const productImages = {
+  hub: { src: "/products/aibot24/communication-hub-v2.webp", width: 1655, height: 950 },
+  workspace: { src: "/products/aibot24/agent-workspace-v2.webp", width: 1648, height: 954 },
+  followup: { src: "/products/aibot24/follow-up-v2.webp", width: 2000, height: 1152 },
+  metrics: { src: "/products/aibot24/metrics-dashboard-v2.webp", width: 2000, height: 1154 },
+  monitor: { src: "/products/aibot24/conversation-monitor-v2.webp", width: 1647, height: 955 },
+  analyst: { src: "/products/aibot24/metrics-analyst-v2.webp", width: 958, height: 1278 },
+};
+
 export const productSlides = [
-  { file: "dashboard-overview", title: "Panel de actividad", description: "Visualiza conversaciones, cualificación y citas en una misma vista.", alt: "Panel real de AIBot24 con filtros de actividad y gráficos de conversaciones y citas." },
-  { file: "agent-identity", title: "Identidad del agente", description: "Define el perfil, la especialidad y el horario operativo de tu agente.", alt: "Configuración real de identidad, nombre operativo y horario del agente en AIBot24." },
-  { file: "agent-instructions", title: "Instrucciones", description: "Configura su forma de responder y los criterios para pasar la atención a una persona.", alt: "Editor real de instrucciones de AIBot24 y opciones de traspaso humano." },
-  { file: "agent-integrations", title: "Integraciones", description: "Gestiona la base de conocimiento y las herramientas conectadas desde el panel del agente.", alt: "Panel real de integraciones de AIBot24 con conocimiento y calendarios." },
-  { file: "dashboard-insights", title: "Analítica", description: "Explora etiquetas, información extraída y consultas a la base de conocimiento.", alt: "Pantalla real de analítica de conversaciones, etiquetas y consultas del agente." },
-  { file: "conversations-inbox", title: "Conversaciones", description: "Consulta las interacciones y accede al contexto del chat y del CRM.", alt: "Buzón real de AIBot24 con conversaciones y accesos al chat y CRM." },
-  { file: "product-console", title: "Tu espacio AIBot24", description: "Accede al portal conectado, a tus agentes y a las herramientas de gestión.", alt: "Pantalla de inicio real de AIBot24 dentro del portal de Bitrix24." },
-].map(({ file, ...slide }) => ({ ...slide, src: `/products/aibot24/${file}-demo.webp`, width: 1305, height: 658 }));
+  { ...productImages.hub, title: "Comunicación inteligente", description: "Gestiona agentes de voz y chat, telefonía y seguimiento desde un mismo espacio.", alt: "Consola de AIBot24 con agentes de voz y chat y herramientas de comunicación." },
+  { ...productImages.workspace, title: "Configura tus agentes", description: "Define instrucciones, identidad y horarios. Conecta herramientas y prueba tu agente.", alt: "Editor de un agente de AIBot24 con instrucciones, identidad, horario y campos del CRM de ejemplo." },
+  { ...productImages.followup, title: "Seguimiento inteligente", description: "Crea reglas por inactividad y horarios para retomar oportunidades en tu embudo.", alt: "Reglas de seguimiento de AIBot24 conectadas al embudo CRM, con tiempos y criterios de contacto." },
+  { ...productImages.metrics, title: "Métricas con IA", description: "Consulta tus indicadores y pregunta al analista para comparar periodos y explorar tus datos.", alt: "Panel de métricas de AIBot24 con gráficos de conversaciones y citas y el Analista de Métricas." },
+  { ...productImages.monitor, title: "Monitor de conversaciones", description: "Filtra interacciones, analiza tus chats y accede al contexto del chat y del CRM.", alt: "Monitor de AIBot24 con conversaciones, acceso al historial de llamadas y datos de contacto de ejemplo." },
+];
 
 export const agentSteps = [
   {
@@ -70,5 +77,7 @@ export const faqs = [
   ["¿Puede agendar citas?", "Sí. La ficha oficial confirma la conexión con Google Calendar y el calendario de Bitrix24 para consultar disponibilidad y reservar reuniones. Debes conectar y autorizar los calendarios correspondientes."],
   ["¿Qué pasa si un cliente necesita hablar con una persona?", "AIBot24 permite derivar oportunidades al equipo comercial. Configura los criterios de cualificación y derivación para que una persona continúe la atención cuando sea necesario."],
   ["¿Puedo configurar varios agentes?", "La ficha oficial ofrece planes de uno o dos agentes de IA. El plan de dos permite operar agentes independientes, por ejemplo, uno para ventas y otro para soporte o para una segunda línea de negocio."],
-  ["¿Cuánto cuesta AIBot24?", "Los precios base publicados son 40 USD al mes para un agente y 70 USD al mes para dos. El Marketplace indica compras dentro de la aplicación. Revisa allí las condiciones vigentes y cualquier coste adicional de tu configuración antes de contratar."],
+  ["¿AIBot24 también permite gestionar llamadas?", "Sí. Reúne agentes de voz y chat, telefonía cloud y softphone conectados a Bitrix24. Gestiona llamadas entrantes y salientes con PBX, colas y extensiones, además de grabaciones y registro en tiempo real. Los agentes de voz y la telefonía se cobran aparte; consulta las tarifas para tu configuración."],
+  ["¿Qué puedo preguntarle al Analista de Métricas?", "Puedes consultar tus KPIs, analizar la conversión, comparar periodos y revisar citas, seguimientos y leads sin conversión. El analista responde en lenguaje natural y puede generar gráficos y tablas interactivas a partir de los datos disponibles."],
+  ["¿Cuánto cuesta AIBot24?", "Los precios base publicados son 40 USD al mes para un agente y 70 USD al mes para dos. Los agentes de voz y la telefonía se cobran aparte. El Marketplace indica compras dentro de la aplicación; revisa allí las condiciones vigentes antes de contratar."],
 ];

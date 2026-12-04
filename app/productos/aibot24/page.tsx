@@ -3,20 +3,21 @@ import Link from "next/link";
 import { Activity, ArrowUpRight, BookOpen, CalendarDays, Check, ChevronDown, Clock3, Database, Layers3, MessagesSquare, Plus, ShieldCheck, SlidersHorizontal, Users, Zap } from "lucide-react";
 import { AgentWalkthrough } from "@/components/products/AgentWalkthrough";
 import { ProductGallery } from "@/components/products/ProductGallery";
+import { VoiceCapabilities, MetricsCapabilities } from "@/components/products/ProductCapabilities";
 import { ProductMockup } from "@/components/products/ProductMockup";
 import { HeroVideo } from "@/components/products/HeroVideo";
 import { UseCaseCards } from "@/components/products/UseCaseCards";
 import { ConversationArtwork, ProductNetworkArtwork } from "@/components/products/ProductArtwork";
 import { MarketplaceLink, ProductMark, SectionHeading } from "@/components/products/ProductPrimitives";
-import { aibot24, faqs, productSlides } from "@/data/aibot24";
+import { aibot24, faqs, productImages, productSlides } from "@/data/aibot24";
 import styles from "@/components/products/ProductLanding.module.css";
 
 export const metadata: Metadata = {
   title: aibot24.title,
   description: aibot24.description,
   alternates: { canonical: "/productos/aibot24" },
-  openGraph: { title: aibot24.title, description: aibot24.description, url: "/productos/aibot24", locale: "es_ES", type: "website", images: [{ url: "/products/aibot24/dashboard-overview-demo.webp", width: 1305, height: 658, alt: "Panel real de AIBot24 dentro de Bitrix24" }] },
-  twitter: { card: "summary_large_image", title: aibot24.title, description: aibot24.description, images: ["/products/aibot24/dashboard-overview-demo.webp"] },
+  openGraph: { title: aibot24.title, description: aibot24.description, url: "/productos/aibot24", locale: "es_ES", type: "website", images: [{ url: productImages.hub.src, width: productImages.hub.width, height: productImages.hub.height, alt: "Agentes de voz y chat en AIBot24 para Bitrix24" }] },
+  twitter: { card: "summary_large_image", title: aibot24.title, description: aibot24.description, images: [productImages.hub.src] },
 };
 
 function ShapeDivider({ reverse = false }: { reverse?: boolean }) {
@@ -31,7 +32,7 @@ export default function AIBot24Page() {
           <a href="#aibot24" aria-label="AIBot24, inicio de la página"><ProductMark /></a>
           <span className={styles.brandEndorsement}>UNA HERRAMIENTA DE<strong>WORKFLOW</strong></span>
         </div>
-        <div className={styles.productNavLinks}><a href="#producto">El producto</a><a href="#recorrido">Cómo funciona</a><a href="#planes">Planes</a></div>
+        <div className={styles.productNavLinks}><a href="#producto">El producto</a><a href="#comunicacion">Voz y chat</a><a href="#analista">Analista IA</a><a href="#planes">Planes</a></div>
         <MarketplaceLink href={aibot24.marketplace} section="navegacion" />
       </nav>
 
@@ -41,12 +42,12 @@ export default function AIBot24Page() {
             <div className={styles.heroCopy}>
               <p className={styles.eyebrow}><span className={styles.labelLine} />INTELIGENCIA ARTIFICIAL PARA BITRIX24</p>
               <h1 id="aibot-title">Tu próximo<br />agente comercial<br /><span>trabaja 24/7.</span></h1>
-              <p className={styles.heroLead}>Atiende conversaciones. Identifica oportunidades. Agenda reuniones. <strong>Todo conectado con tu Bitrix24.</strong></p>
+              <p className={styles.heroLead}>Atiende por voz y chat. Identifica oportunidades. Agenda reuniones. <strong>Todo conectado con tu Bitrix24.</strong></p>
               <div className={styles.actions}>
                 <MarketplaceLink href={aibot24.marketplace} section="hero" />
                 <a className={`${styles.button} ${styles.buttonSecondary}`} href="#producto">Explorar la herramienta</a>
               </div>
-              <p className={styles.heroPrice}>Desde <strong>$40 USD / mes.</strong> Más tiempo para tu equipo.</p>
+              <p className={styles.heroPrice}>Desde <strong>$40 USD / mes.</strong><br />Agentes de voz y telefonía se cobran aparte.</p>
             </div>
             <figure className={styles.heroProduct} id="como-funciona">
               <p className={styles.heroVideoLabel}>DESCUBRE AIBOT24 EN ACCIÓN</p>
@@ -67,10 +68,10 @@ export default function AIBot24Page() {
         <div className={styles.container}>
           <div className={styles.headingRow}>
             <SectionHeading eyebrow="AIBOT24, POR DENTRO" title="Así se ve una operación más inteligente." id="gallery-title" />
-            <p>Un espacio para configurar agentes, conectar conocimiento y entender tus conversaciones. Explora la interfaz real.</p>
+            <p>Voz, chat, seguimiento y métricas. Explora la nueva interfaz y las herramientas que conectan toda tu operación.</p>
           </div>
           <ProductGallery slides={productSlides} />
-          <p className={styles.sourceNote}>Capturas de AIBot24 con nombres, empresas y avatares de ejemplo.</p>
+          <p className={styles.sourceNote}>Capturas de AIBot24 con datos de ejemplo.</p>
         </div>
       </section>
 
@@ -88,12 +89,14 @@ export default function AIBot24Page() {
         </div>
       </section>
 
+      <VoiceCapabilities />
+
       <section className={`${styles.section} ${styles.featuresSection}`} id="funcionalidades" aria-labelledby="features-title">
         <div className={styles.container}>
           <SectionHeading eyebrow="MUCHO MÁS QUE RESPONDER" title="Tu forma de vender. Su forma de trabajar." id="features-title" />
           <article className={styles.featureStory}>
             <div className={styles.storyVisual}>
-              <ProductMockup src="/products/aibot24/agent-instructions-demo.webp" alt="Editor real de instrucciones y comportamiento del agente AIBot24." label="Instrucciones del agente" laptop />
+              <ProductMockup {...productImages.workspace} alt="Editor real de instrucciones y comportamiento del agente AIBot24." label="Instrucciones del agente" laptop />
               <div className={styles.visualAnnotation}><BookOpen size={20} aria-hidden="true" /><span>El conocimiento de tu empresa,<br /><strong>en cada conversación.</strong></span></div>
             </div>
             <div className={styles.storyCopy}>
@@ -109,15 +112,17 @@ export default function AIBot24Page() {
               <span className={styles.storyCategory}>CONVERSACIONES + INFORMACIÓN</span>
               <h3>Lo que pasa en el chat<br />no se queda en el chat.</h3>
               <p>Conecta la información comercial con Bitrix24. Reduce el registro manual y ayuda a tu equipo a continuar cada oportunidad con contexto.</p>
-              <ul className={styles.checkList}><li><Check aria-hidden="true" />Datos comerciales vinculados al CRM.</li><li><Check aria-hidden="true" />Conversaciones clasificadas con etiquetas.</li><li><Check aria-hidden="true" />Analítica para entender consultas y tendencias.</li></ul>
+              <ul className={styles.checkList}><li><Check aria-hidden="true" />Datos comerciales vinculados al CRM.</li><li><Check aria-hidden="true" />Conversaciones clasificadas con etiquetas.</li><li><Check aria-hidden="true" />Acceso al chat y al CRM para continuar la atención.</li></ul>
             </div>
             <div className={`${styles.storyVisual} ${styles.insightVisual}`}>
-              <ProductMockup src="/products/aibot24/dashboard-insights-demo.webp" alt="Analítica real de AIBot24: etiquetas e información extraída de las conversaciones." label="Inteligencia conversacional" />
+              <ProductMockup {...productImages.monitor} alt="Monitor de AIBot24 con conversaciones y accesos al chat y al CRM, con datos de ejemplo." label="Monitor de conversaciones" />
               <div className={styles.visualAnnotation}><Activity size={20} aria-hidden="true" /><span>Más contexto.<br /><strong>Mejores conversaciones.</strong></span></div>
             </div>
           </article>
         </div>
       </section>
+
+      <MetricsCapabilities />
 
       <section className={`${styles.section} ${styles.journeySection}`} id="recorrido" aria-labelledby="journey-title">
         <div className={styles.container}>
@@ -139,8 +144,8 @@ export default function AIBot24Page() {
           </div>
           <figure className={styles.integrationVisual}>
             <div className={styles.integrationBrands}><ProductMark compact /><Plus size={24} aria-hidden="true" /><span>Bitrix24<Clock3 size={20} aria-hidden="true" /></span></div>
-            <ProductMockup src="/products/aibot24/agent-integrations-demo.webp" alt="Configuración real de las herramientas y calendarios de un agente AIBot24." label="Integraciones" />
-            <figcaption>Gestiona las herramientas de tu agente desde su panel.</figcaption>
+            <ProductMockup {...productImages.followup} alt="Reglas de seguimiento de AIBot24 conectadas al embudo de Bitrix24." label="Seguimiento conectado al CRM" />
+            <figcaption>Configura el siguiente contacto desde tu embudo comercial.</figcaption>
           </figure>
         </div>
         <ShapeDivider reverse />
@@ -171,7 +176,7 @@ export default function AIBot24Page() {
               </article>
             ))}
           </div>
-          <p className={styles.pricingNote}>Precios base publicados en el Marketplace. Compras dentro de la aplicación. Consulta las condiciones vigentes y los posibles costes adicionales antes de contratar.</p>
+          <p className={styles.pricingNote}>Precios base publicados en el Marketplace. Los agentes de voz y la telefonía se cobran aparte. Consulta las condiciones y tarifas según tu configuración.</p>
         </div>
       </section>
 
@@ -197,7 +202,7 @@ export default function AIBot24Page() {
             <h2 id="final-title">Tu próxima venta<br /><span>empieza con una conversación.</span></h2>
             <p>Tu equipo pone el talento. AIBot24 le da más tiempo para convertir oportunidades en relaciones.</p>
             <MarketplaceLink href={aibot24.marketplace} section="final">Instalar en Bitrix24 <ArrowUpRight size={20} aria-hidden="true" /></MarketplaceLink>
-            <p className={styles.finalNote}>Desde $40 USD / mes · Integrado a tu CRM</p>
+            <p className={styles.finalNote}>Desde $40 USD / mes · Voz y telefonía se cobran aparte</p>
           </div>
           <div className={styles.finalArtwork}><ProductNetworkArtwork /></div>
         </div>

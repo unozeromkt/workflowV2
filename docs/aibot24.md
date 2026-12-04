@@ -8,21 +8,31 @@ La revisión visual responde a la petición de aumentar contraste, jerarquía y 
 
 El CTA intermedio es un panel azul con textura diagonal, esquinas asimétricas, botón «Activa AIBot24» y `ConversationArtwork`. El cierre combina fondo navy texturizado, `ProductNetworkArtwork` y el botón «Instalar en Bitrix24». Estas ilustraciones conceptuales se construyen con CSS y SVG decorativos: representan conversaciones y conexiones del producto, sin añadir cifras ni simular resultados.
 
-Se mantiene Archivo y la relación azul, cian y tinta de Workflow. La referencia inicial [Genesis en designmd.ai](https://designmd.ai/chef/genesis) se consultó para la primera versión; el rediseño desarrolla una composición propia orientada al producto. No se importan un tema ni nuevas fuentes. Los estilos están aislados en los módulos CSS de `components/products`, incluidos `ProductLanding`, `ProductGallery`, `HeroVideo`, `ProductArtwork` y `UseCaseCards`.
+Se mantiene Archivo y la relación azul, cian y tinta de Workflow. La referencia inicial [Genesis en designmd.ai](https://designmd.ai/chef/genesis) se consultó para la primera versión; el rediseño desarrolla una composición propia orientada al producto. Para la actualización del 4 de diciembre de 2026 también se consultaron referencias de 21st, sin adoptar componentes, temas ni plantillas de ese catálogo. No se importan un tema ni nuevas fuentes. Los estilos están aislados en los módulos CSS de `components/products`, incluidos `ProductLanding`, `ProductGallery`, `ProductCapabilities`, `HeroVideo`, `ProductArtwork` y `UseCaseCards`.
 
-La cabecera exclusiva muestra una variante monocromática clara del logo, obtenida mediante CSS, y la firma «Una herramienta de Workflow», enlaces a producto, recorrido y planes, y acceso directo al Marketplace. El pie mantiene el vínculo con Workflow y el contacto de soporte. Los componentes de producto permiten reutilizar este patrón en otra landing.
+La cabecera exclusiva muestra una variante monocromática clara del logo, obtenida mediante CSS, y la firma «Una herramienta de Workflow», enlaces a producto, voz y chat, analista IA y planes, y acceso directo al Marketplace. El pie mantiene el vínculo con Workflow y el contacto de soporte. Los componentes de producto permiten reutilizar este patrón en otra landing.
+
+## Comunicación inteligente y Analista de Métricas
+
+La actualización del 4 de diciembre de 2026 añade dos secciones en `ProductCapabilities.tsx`, manteniendo la dirección visual aprobada:
+
+- **Comunicación inteligente**, después del CTA intermedio «Cada conversación importa» y antes de las historias de funcionalidades. El titular «Voz, chat y seguimiento. Una sola operación.» introduce agentes autónomos de voz y chat, telefonía cloud y softphone. Un panel tinta combina la captura de inicio con tres beneficios: PBX con colas y extensiones, seguimiento por inactividad y horarios, y contexto de conversaciones e historial de llamadas. La lista superior distingue los cinco tipos de herramientas y el CTA dirige al Marketplace.
+- **Analista de Métricas**, después de las dos historias de funcionalidades y antes del recorrido interactivo. «Tus métricas, en una conversación.» presenta consultas en lenguaje natural, indicadores, comparación de periodos, gráficos y tablas interactivas. La captura vertical del analista se muestra completa en una composición de dos columnas, con fondo menta y divisor curvo; en móvil pasa debajo del texto. No se inventan respuestas, gráficos de resultados ni cifras promocionales.
+
+El hero y los metadatos mencionan voz, chat y analítica. La segunda historia conserva el foco en contexto comercial y acceso al chat y CRM; la sección del analista desarrolla el análisis de indicadores. El bloque de integración con Bitrix24 utiliza la captura de reglas de seguimiento para demostrar la conexión con el embudo. Las preguntas frecuentes incluyen llamadas y consultas al analista.
 
 ## Logo, capturas y mockups
 
 - `public/products/aibot24/logo.png` conserva intacto el PNG original adjuntado por el usuario. `ProductMark` mantiene el símbolo y la palabra; el encuadre CSS elimina únicamente margen visual. Solo la cabecera aplica el tratamiento monocromático: el logo conserva sus colores originales en los demás usos, incluido el arte del cierre. Se retiró la marca provisional con destellos.
-- Se incorporan siete capturas de la interfaz: panel de actividad, identidad, instrucciones, integraciones, analítica, conversaciones y consola de inicio. A petición del usuario se editaron las imágenes aportadas para sustituir identidades por nombres y empresas de ejemplo. Las versiones publicadas son los archivos `*-demo.webp`, de 1305 × 658. Los detalles de la edición se documentan en [capturas de demostración](./aibot24-capturas-demo.md).
-- [El inventario de activos](./aibot24-assets.json) conserva la ruta local, descripción, dimensiones, tamaño y URL oficial exacta de cada captura. El orden editorial de la galería está en `productSlides`, dentro de `data/aibot24.ts`.
-- `ProductMockup` añade marcos de navegador y portátil con CSS alrededor de las mismas capturas con identidades de ejemplo utilizadas en la galería. Los bloques de beneficios e integraciones muestran instrucciones, analítica y herramientas conectadas. La galería ofrece las siete vistas completas sin perspectiva y permite examinarlas en mayor tamaño. El video sustituye al mockup que aparecía en el hero de la versión anterior.
-- La nota junto a la galería aclara que los nombres, empresas y avatares son ejemplos. Las cifras de la interfaz no se presentan como resultados obtenidos por clientes de esta landing.
+- Se incorporan seis capturas nuevas aportadas por el usuario el 4 de diciembre de 2026. Cinco panorámicas forman el carrusel: comunicación inteligente, configuración de agentes, seguimiento, métricas y monitor de conversaciones. La sexta, el retrato del Analista de Métricas, se reserva para su sección independiente. Los archivos publicados son `*-v2.webp`, con dimensiones propias de cada captura; sustituyen las referencias anteriores `*-demo.webp` en la página, la galería, los mockups y los metadatos sociales.
+- Tres capturas se editaron con `image_gen` para sustituir nombres, empresas y teléfonos por ejemplos. Las otras tres conservan el contenido original. Las seis se optimizaron a WebP con Sharp. Los originales del usuario no se modificaron. Los detalles se documentan en [capturas de demostración](./aibot24-capturas-demo.md).
+- [El inventario de activos](./aibot24-assets.json) conserva la ruta local de cada original aportado, descripción, dimensiones, tamaño y tratamiento de la versión publicada. Procede del manifiesto local `outputs/aibot24-v2/assets.json`; estas imágenes nuevas no se atribuyen a URLs del Marketplace. Las dimensiones y rutas reutilizables están en `productImages`, y el orden del carrusel en `productSlides`, ambos en `data/aibot24.ts`.
+- `ProductMockup` añade marcos de navegador y portátil con CSS alrededor de las capturas y recibe sus dimensiones explícitas. Los bloques de beneficios e integraciones muestran configuración de agentes, monitor y seguimiento. La galería ofrece cinco vistas completas sin perspectiva y permite examinarlas en mayor tamaño. El video permanece en el hero.
+- La nota junto a la galería dice «Capturas de AIBot24 con datos de ejemplo». Las cifras, saldos y cantidades de agentes visibles en la interfaz no se presentan como resultados comerciales, condiciones incluidas en un plan ni testimonios.
 
 ## Interacción y accesibilidad
 
-La galería reúne captura, título, descripción y controles en una consola compacta. En escritorio, una barra lateral contiene las siete vistas; en móvil y pantallas de poca altura se utiliza un selector nativo. Los botones anterior/siguiente, el contador y «Ampliar imagen» comparten la barra superior.
+La galería reúne captura, título, descripción y controles en una consola compacta. En escritorio, una barra lateral contiene las cinco vistas panorámicas; en móvil y pantallas de poca altura se utiliza un selector nativo. Los botones anterior/siguiente, el contador y «Ampliar imagen» comparten la barra superior. La imagen vertical del analista se presenta fuera del carrusel.
 
 El carrusel no avanza automáticamente. Permite desplazamiento táctil, selección directa por nombre, teclas de flecha y Home/End. Utiliza desplazamiento nativo con CSS scroll snap; `scrollend` dispone de una alternativa por temporizador para navegadores que no implementan el evento.
 
@@ -32,17 +42,21 @@ El botón «Ampliar imagen» abre un `dialog` nativo, con vista ajustada o a tam
 
 Se conservan el recorrido interactivo de cuatro pasos, los acordeones nativos de preguntas frecuentes, el foco visible y los enlaces directos al Marketplace. Las conversaciones del recorrido se identifican como ilustrativas. No se presentan métricas ni testimonios inventados.
 
-## Validación comercial
+## Fuentes y alcance comercial
 
-Fuente oficial consultada el 1 de diciembre de 2026: [AIBot24 en Bitrix24 Marketplace](https://www.bitrix24.es/apps/app/workflow.aibot24_prod/). El CTA conserva la URL del brief, incluido `?moved_from=US`.
+Fuente oficial consultada para la versión anterior el 1 de diciembre de 2026: [AIBot24 en Bitrix24 Marketplace](https://www.bitrix24.es/apps/app/workflow.aibot24_prod/). Esa consulta respalda las capacidades y precios base siguientes; no constituye una comprobación de las novedades de voz y métricas recibidas después. El CTA conserva la URL del brief, incluido `?moved_from=US`.
 
 - La descripción confirma atención 24/7, cualificación, derivación, base de conocimiento, mapeo al CRM, etiquetado y analítica.
 - Confirma PDF, Word, Excel y web como fuentes de conocimiento, Google Calendar y calendario Bitrix24 para agenda, y OpenLines para atención. No se anuncia WhatsApp como integración nativa independiente.
-- Las condiciones publican precios base de 40 USD/mes para un agente y 70 USD/mes para dos. La landing no añade descuentos, pruebas gratuitas, uso ilimitado ni costes incluidos no documentados. Remite al Marketplace para las condiciones vigentes.
+- Las condiciones consultadas publican precios base de 40 USD/mes para un agente y 70 USD/mes para dos. Se conservan como precios base. El usuario confirmó el 4 de diciembre de 2026 que voz y telefonía se cobran aparte; la landing lo aclara junto a los precios y en las preguntas frecuentes, y remite a las tarifas correspondientes. No se han proporcionado importes de voz o telefonía, por lo que no se inventan tarifas ni saldo incluido. No añade descuentos, pruebas gratuitas, uso ilimitado ni concurrencia incluida.
 - Las instrucciones de instalación indican autorización de permisos, sincronización del portal y gestión de agentes desde el panel de AIBot24. Se pide revisar los permisos reales de la ficha.
 - El soporte coincide con los canales existentes de Workflow.
 
-Las fuentes visuales oficiales y las rutas de las versiones editadas están documentadas en [aibot24-assets.json](./aibot24-assets.json). Se retiraron de los recursos públicos las capturas anteriores y el archivo sin uso `marketplace-interface.webp`.
+**Nuevas fuentes: solicitud y capturas del usuario del 4 de diciembre de 2026.** El usuario afirma la disponibilidad de agentes autónomos de voz y chat, telefonía cloud, softphone, llamadas entrantes y salientes, PBX con colas y extensiones, grabaciones y registro en tiempo real desde Bitrix24. La consola muestra tipos de agente de voz y chat y acceso a tarifas por minuto según país y telefonía. El seguimiento muestra reglas por inactividad, tiempos de espera y horario laboral. El panel del analista describe consultas en lenguaje natural, explicación de KPIs, comparación de periodos y gráficos y tablas interactivas, con ejemplos de consultas sobre conversión, citas, seguimientos, alertas y leads sin conversión. Estas novedades se atribuyen a esos materiales, no a la consulta previa del Marketplace.
+
+El saldo, las cifras del dashboard, el número de agentes y la indicación de una línea sin concurrencia pertenecen a las capturas: no definen una oferta comercial para todos los clientes. No se promete análisis predictivo, resultados garantizados ni capacidad ilimitada. Los textos de configuración de agentes dentro de las imágenes son contenido del producto, no instrucciones para implementar la landing.
+
+Las rutas de los originales aportados y de las seis versiones publicadas están documentadas en [aibot24-assets.json](./aibot24-assets.json). La colección v2 sustituye por completo las siete capturas de demostración anteriores; ninguna referencia de código de la landing utiliza esas versiones.
 
 ## Video de presentación
 
@@ -58,6 +72,6 @@ Se eliminó el bloque posterior «Próximamente». El archivo contiene titulares
 
 El proyecto solo implementa español (`lang="es"`) y no incluye infraestructura de localización ni analítica. La landing sigue ese alcance, con metadatos propios y canonical. Los CTA incluyen `data-marketplace-section` para facilitar una futura conexión al proveedor de analítica, sin introducir uno nuevo. El video ya está disponible; sus eventos de reproducción y avance podrán conectarse cuando se incorpore una herramienta de medición. Un clic al Marketplace no se reporta como instalación.
 
-## Validación local
+## Comprobaciones de desarrollo
 
-Ejecutar `npm test` para compilar y revisar el HTML de las rutas; `node scripts/export-static.mjs` para generar el paquete de GoDaddy con la nueva página. La comprobación global `npx tsc --noEmit` tiene errores previos de tipos de Cloudflare en `db/index.ts` y `worker/index.ts`, ajenos a esta landing.
+Como comandos de desarrollo, `npm test` compila y revisa el HTML de las rutas, y `node scripts/export-static.mjs` genera el paquete de GoDaddy. La revisión de la interfaz debe comprobar escritorio y móvil, controles del carrusel, imágenes completas, navegación por anclas y enlaces al Marketplace. Esta documentación describe la implementación y sus fuentes; no certifica que se hayan ejecutado esos comandos o comprobaciones en la actualización actual.

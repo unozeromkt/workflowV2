@@ -75,7 +75,7 @@
 .deviceToolbar { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; color: #edf5fd; background: #17283c; border-block-end: 1px solid #3a4e66; font-size: .6875rem; line-height: 1; }
 .deviceToolbar>span:first-of-type>span { color: #b5cadd; }
 .deviceToolbar>span:last-child { margin-inline-start: auto; color: #87d7e9; }
-.deviceScreen img { inline-size: 100%; block-size: auto; aspect-ratio: 1305 / 658; }
+.deviceScreen img { inline-size: 100%; block-size: auto; }
 .laptopMockup { padding-inline: .5rem; }
 .laptopMockup .deviceScreen { border: 5px solid #243244; border-block-end-width: 9px; border-radius: 13px 13px 3px 3px; }
 .laptopBase { position: relative; margin-inline: -.5rem; block-size: 13px; border-radius: 1px 1px 50% 50% / 1px 1px 80% 80%; background: linear-gradient(#dce4ea, #8b9dad); box-shadow: 0 15px 18px #06132229; }
@@ -267,6 +267,10 @@
   .faqGrid { grid-template-columns: minmax(0,1fr); gap: 2rem; }
   .faqGrid .sectionHeading { margin-block-end: 1.25rem; }
   .installSteps { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .productNavLinks { display: none; }
+  .productNav>.button { margin-inline-start: auto; }
 }
 @media (max-width: 650px) {
   .productNav { min-block-size: 82px; padding-inline: 1.25rem; justify-content: space-between; }
