@@ -5,6 +5,10 @@ export const wapp24 = {
   description: "Conecta WhatsApp a Bitrix24 por QR o Meta Cloud API. Atiende desde el Contact Center, prepara campañas con plantillas y mide tiempos de respuesta.",
   marketplace: "https://www.bitrix24.es/apps/app/workflow.whatsapp_integration/",
   support: "soporte@weareworkflow.com",
+  video: {
+    src: "/products/wapp24/explainer-es.mp4",
+    poster: "/products/wapp24/explainer-poster.jpg",
+  },
 };
 
 export const wappImages = {

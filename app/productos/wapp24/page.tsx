@@ -4,6 +4,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight, BarChart3, Check, CheckCheck, Chev
 import { MarketplaceLink, SectionHeading } from "@/components/products/ProductPrimitives";
 import { ProductMockup } from "@/components/products/ProductMockup";
 import { ProductGallery } from "@/components/products/ProductGallery";
+import { HeroVideo } from "@/components/products/HeroVideo";
 import { WAppPricing } from "@/components/products/wapp24/WAppPricing";
 import { wapp24, wappImages, wappSlides, wappFaqs } from "@/data/wapp24";
 import shared from "@/components/products/ProductLanding.module.css";
@@ -52,9 +53,8 @@ export default function WApp24Page() {
               <p className={shared.heroPrice}>Pago mensual desde <strong>$50 USD por portal.</strong><br />Elige conexión QR o Meta Cloud API.</p>
             </div>
             <figure className={styles.heroVisual}>
-              <div className={styles.connectionLabel}><span /><span>DEL WHATSAPP DE TU CLIENTE A TU CRM</span></div>
-              <div className={styles.heroOrbit} aria-hidden="true"><MessageCircle /><span /><Database /></div>
-              <ProductMockup {...wappImages.connections} productName="WApp24" label="Conexiones" alt="Panel de WApp24 para conectar líneas de WhatsApp por QR o Meta Cloud API a Bitrix24." priority laptop />
+              <div className={styles.connectionLabel}><span /><span>DESCUBRE WAPP24 EN ACCIÓN</span></div>
+              <HeroVideo {...wapp24.video} productName="WApp24" />
               <div className={styles.connectionRoutes}>
                 <span><Globe2 aria-hidden="true" /><span><strong>Meta Cloud API</strong>Conexión oficial</span></span>
                 <span><QrCode aria-hidden="true" /><span><strong>WhatsApp QR</strong>Vincula desde tu móvil</span></span>

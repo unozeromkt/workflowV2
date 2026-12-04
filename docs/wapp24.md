@@ -12,7 +12,7 @@ Route: `/productos/wapp24`.
 - Customer service happens in **Bitrix24 Contact Center**. WApp24's separate Conversations screen is marked upcoming in the supplied app screenshot and is not promoted as an available inbox.
 - Campaigns are explicitly associated with Meta Cloud API and approved templates. Responses and button clicks are qualified by availability.
 - The metrics assistant explains operational indicators; it is not described as an autonomous customer-service agent.
-- No completed product video was provided. The hero uses the actual connection screen and links to the gallery, without a nonfunctional play button.
+- The user subsequently supplied `WApp24_explainer_ES_16x9.mp4`. The hero now shows that video with a frame extracted as its poster; the connection screenshot remains in the gallery.
 - Support: `soporte@weareworkflow.com`.
 
 ## Design and implementation
@@ -21,13 +21,15 @@ The approved AIBot24 landing supplies the Archivo typography, ink backgrounds, s
 
 `ProductGallery`, `ProductMockup` and `MarketplaceLink` accept product identity props while keeping their AIBot24 defaults. The optional compact gallery height is enabled only for WApp24. Native radio inputs implement billing periods. Native details implement FAQs; the existing native dialog implements image enlargement with Escape and focus restoration. Marketplace links expose product, language and section data attributes without adding a tracking service.
 
+The hero reuses AIBot24's `HeroVideo`, including its borderless 16:9 frame, translucent play button, concentric animated rings, animation pause control and reduced-motion behavior. Its optional `productName` prop names WApp24 in accessible labels while preserving the AIBot24 default. Playback starts only on user action, uses inline native controls and keeps `preload="none"`. No caption track was supplied.
+
 Design reference reviewed: [Pricing Interval, PrequelUI Animate](https://21st.dev/r/infiniterraetincelle/pricing-interval). Its compact billing-selector structure informed the layout; the implementation uses native radios and the repository's CSS modules, without adding animation dependencies. Modern Web Guidance CSS architecture and accessibility guidelines were reviewed.
 
 The Workflow header and footer now link to both products. Workflow's general chrome is hidden on the two dedicated landing routes. The static-export route list includes WApp24.
 
 ## Assets
 
-All published assets are WebP in `public/products/wapp24`, totaling about 548 KB:
+The product screenshots are WebP in `public/products/wapp24`, totaling about 548 KB:
 
 | File | Dimensions | Treatment |
 | --- | --- | --- |
@@ -36,6 +38,8 @@ All published assets are WebP in `public/products/wapp24`, totaling about 548 KB
 | campaigns-demo.webp | 1683 × 934 | Company/phone replaced by Empresa Demo |
 | campaign-builder-demo.webp | 1644 × 957 | Financial advertising replaced with a generic quotation follow-up |
 | metrics-analyst.webp | 1122 × 1402 | Isolated portrait derivative of the analyst panel |
+| explainer-es.mp4 | 1920 × 1080 | User-supplied 75-second video, H.264/AAC, 30 fps, 9.12 MiB; original preserved with faststart already enabled |
+| explainer-poster.jpg | 1920 × 1080 | Frame extracted at 30 seconds; 121 KB |
 
 Edited assets are illustrative derivatives generated from the supplied screenshots, not pixel-identical originals. The UI labels the gallery as illustrative. Operational figures are not used as performance claims. The subscription screenshot is not published.
 
@@ -52,3 +56,10 @@ Edited assets are illustrative derivatives generated from the supplied screensho
 - No browser console errors observed in the reviewed flows.
 
 Local review images and asset-edit manifests are in ignored `outputs/wapp24/`.
+
+### Hero video update
+
+- Targeted ESLint and the Vercel production build passed.
+- Inspected the rendered hero at 1366 × 900 and 390 × 844, with no horizontal overflow and a complete 16:9 video frame.
+- Verified desktop Enter-to-play, focus transfer to native video controls, Space-to-pause, mobile click-to-play, advancing playback time and absence of media errors.
+- Verified that all three concentric rings stop when animation is paused and that the control offers reactivation. Reduced-motion styling remains unchanged from AIBot24.

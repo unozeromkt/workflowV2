@@ -8,9 +8,10 @@ type HeroVideoProps = {
   src: string;
   poster: string;
   captions?: string;
+  productName?: string;
 };
 
-export function HeroVideo({ src, poster, captions }: HeroVideoProps) {
+export function HeroVideo({ src, poster, captions, productName = "AIBot24" }: HeroVideoProps) {
   const video = useRef<HTMLVideoElement>(null);
   const statusId = useId();
   const [started, setStarted] = useState(false);
@@ -54,12 +55,12 @@ export function HeroVideo({ src, poster, captions }: HeroVideoProps) {
     setError(true);
   }
 
-  const actionLabel = error ? "Reintentar reproducción del video" : ended ? "Volver a reproducir el video de AIBot24" : "Reproducir video de AIBot24";
+  const actionLabel = error ? "Reintentar reproducción del video" : ended ? `Volver a reproducir el video de ${productName}` : `Reproducir video de ${productName}`;
 
   return (
     <div className={styles.frame}>
       {/* eslint-disable-next-line jsx-a11y/media-has-caption -- Render the real Spanish caption track only when its URL is provided; never fabricate a subtitle asset. */}
-      <video ref={video} className={styles.video} src={src} poster={poster} width={1280} height={720} preload="none" playsInline controls={started} tabIndex={started ? 0 : -1} onEnded={handleEnd} onError={handleError} aria-label="Video de presentación de AIBot24">
+      <video ref={video} className={styles.video} src={src} poster={poster} width={1280} height={720} preload="none" playsInline controls={started} tabIndex={started ? 0 : -1} onEnded={handleEnd} onError={handleError} aria-label={`Video de presentación de ${productName}`}>
         {captions && <track kind="captions" src={captions} srcLang="es" label="Español" default />}
         Tu navegador no puede reproducir este video.
       </video>

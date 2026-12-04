@@ -16,11 +16,6 @@ main.page {
 .heroVisual { position: relative; min-inline-size: 0; padding-block: 1.5rem; }
 .connectionLabel { display: flex; align-items: center; justify-content: center; gap: .625rem; color: #a7dccc; font-size: .625rem; font-weight: 600; letter-spacing: .1em; margin-block-end: 2rem; }
 .connectionLabel>span:first-child { inline-size: 6px; block-size: 6px; border-radius: 50%; background: #60e6aa; box-shadow: 0 0 0 5px #60e6aa12; }
-.heroOrbit { display: flex; align-items: center; justify-content: center; gap: 1.25rem; margin: 0 auto 2.25rem; inline-size: 65%; color: #78e6b7; }
-.heroOrbit>svg { inline-size: 42px; block-size: 42px; padding: 9px; box-sizing: content-box; border: 1px solid #87edc42e; border-radius: 18px; background: #7ee5b90a; }
-.heroOrbit>svg:last-child { color: #65cfea; border-color: #65cfea40; }
-.heroOrbit>span { block-size: 1px; flex: 1; background: linear-gradient(90deg,#78e6b7,#65cfea); position: relative; }
-.heroOrbit>span::after { content: ""; position: absolute; inset-inline-start: 48%; inset-block-start: -3px; inline-size: 7px; block-size: 7px; background: #8eecd1; border-radius: 50%; box-shadow: 0 0 16px #8eecd1; }
 .connectionRoutes { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin: 1.75rem 1rem 0; }
 .connectionRoutes>span { display: flex; align-items: center; gap: .75rem; padding: .875rem 1rem; border: 1px solid #5c9ca338; border-radius: 8px; background: #071c2d88; }
 .connectionRoutes svg { color: #65cfea; inline-size: 22px; }
@@ -146,7 +141,6 @@ main.page {
   .heroGrid { gap: 1rem; }
   .page .hero h1 { font-size: clamp(3rem,1.5rem + 5dvw,4.5rem); }
   .heroVisual { max-inline-size: 740px; inline-size: 100%; margin-inline: auto; }
-  .heroOrbit { display: none; }
   .contextVisual { max-inline-size: 620px; inline-size: 100%; justify-self: center; padding: 2.5rem; }
   .metricsGrid { gap: 3rem; }
   .analystVisual { max-inline-size: 500px; inline-size: 100%; justify-self: center; padding: 2rem; }
