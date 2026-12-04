@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { ArrowUpRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { ChevronDown, Menu, MessageCircle, PhoneCall, X } from "lucide-react";
 import { services } from "@/data/site";
 
 const links = [
@@ -39,7 +39,7 @@ export function Header() {
               <div>
                 {services.map((service) => (
                   <Link key={service.slug} href={`/servicios/${service.slug}`} onClick={() => setOpen(false)}>
-                    {service.title}<ArrowUpRight size={15} />
+                    {service.title}
                   </Link>
                 ))}
               </div>
@@ -47,13 +47,22 @@ export function Header() {
           </div>
         ) : link.products ? (
           <div className="nav-services" key={link.href}>
-            <Link href={link.href} onClick={() => setOpen(false)}>{link.label}<ChevronDown size={14} aria-hidden="true" /></Link>
+            <Link href={link.href} target="_blank" rel="noopener noreferrer" aria-label="Herramientas IA: AIBot24 (se abre en una pestaña nueva)" title="Se abre en una pestaña nueva">{link.label}<ChevronDown size={14} aria-hidden="true" /></Link>
             <div className="mega-menu product-menu">
               <p>HERRAMIENTAS PARA BITRIX24</p>
               <div>
-                <Link href="/productos/aibot24" onClick={() => setOpen(false)}>AIBot24 · Agentes de IA<ArrowUpRight size={15} aria-hidden="true" /></Link>
-                <Link href="/productos/wapp24" onClick={() => setOpen(false)}>WApp24 · WhatsApp y CRM<ArrowUpRight size={15} aria-hidden="true" /></Link>
-                <Link href="/productos/voice24" onClick={() => setOpen(false)}>Voice24 · Telefonía cloud<ArrowUpRight size={15} aria-hidden="true" /></Link>
+                <Link href="/productos/aibot24" target="_blank" rel="noopener noreferrer" aria-label="AIBot24 · Agentes de IA (se abre en una pestaña nueva)" title="Se abre en una pestaña nueva">
+                  <span className="menu-product-logo menu-aibot" aria-hidden="true"><img src="/products/aibot24/logo.png" alt="" width="512" height="512" /></span>
+                  <span className="menu-product-description">Agentes de IA</span>
+                </Link>
+                <Link href="/productos/wapp24" target="_blank" rel="noopener noreferrer" aria-label="WApp24 · WhatsApp y CRM (se abre en una pestaña nueva)" title="Se abre en una pestaña nueva">
+                  <span className="menu-product-logo menu-wapp" aria-hidden="true">WApp<b>24</b></span>
+                  <span className="menu-product-description">WhatsApp y CRM</span>
+                </Link>
+                <Link href="/productos/voice24" target="_blank" rel="noopener noreferrer" aria-label="Voice24 · Telefonía cloud (se abre en una pestaña nueva)" title="Se abre en una pestaña nueva">
+                  <span className="menu-product-logo menu-voice" aria-hidden="true"><PhoneCall /><span>Voice<b>24</b></span></span>
+                  <span className="menu-product-description">Telefonía cloud</span>
+                </Link>
               </div>
             </div>
           </div>
