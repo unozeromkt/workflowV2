@@ -9,7 +9,7 @@ import { services } from "@/data/site";
 const links = [
   { href: "/nosotros", label: "WE ARE" },
   { href: "/servicios", label: "Servicios", services: true },
-  { href: "/productos/aibot24", label: "AI & Herramientas", products: true },
+  { href: "/productos/aibot24", label: "Herramientas IA", products: true },
   { href: "/experiencia", label: "Experiencia" },
   { href: "/contacto", label: "Contacto" },
 ];
