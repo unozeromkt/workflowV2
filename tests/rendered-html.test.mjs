@@ -25,7 +25,7 @@ async function htmlFor(pathname) {
 test("Voice24 requests product access and scopes the AI tariff correctly", async () => {
   const html = await htmlFor("/productos/voice24");
   assert.match(html, /Solicitar acceso a Voice24/);
-  assert.match(html, /https:\/\/wa\.me\/573005243896\?text=[^\"]*Voice24/);
+  assert.match(html, /https:\/\/wa\.me\/573005243896\?text=[^"]*Voice24/);
   assert.match(html, /0,025/);
   assert.match(html, /Solo el componente de IA/);
   assert.doesNotMatch(html, /Instalar Voice24|workflow\.bitrix24\.es\/marketplace/);
@@ -146,4 +146,50 @@ test("renders the reorganized contact form and flag locations", async () => {
   assert.doesNotMatch(html, /01 \/ PRIMER CONTACTO/);
   assert.doesNotMatch(html, /UNA RED · OCHO CIUDADES/);
   assert.doesNotMatch(html, /WEAREWORKFLOW\.COM/);
+});
+
+test("renders English pages with reciprocal language links and localized navigation", async () => {
+  const pages = [
+    ["/", /End-to-end <span>AI solutions<\/span> for your business/],
+    ["/nosotros", /THE WORKFLOW METHODOLOGY/],
+    ["/servicios", /THE WORKFLOW APPROACH/],
+    ["/servicios/inteligencia-artificial", /PREDICTIVE MAINTENANCE AND CONTROL/],
+    ["/servicios/crm-software-rpa", /Sales Funnel Automation/],
+    ["/servicios/ai-websites-ecommerce", /DYNAMIC PRODUCT RECOMMENDATIONS/],
+    ["/servicios/smart-bpo", /OUTSOURCING SPECIALISTS/],
+    ["/servicios/consultoria-interdisciplinar", /Strategic direction and corporate governance/],
+    ["/experiencia", /INDUSTRIES WE SERVE/],
+    ["/contacto", /Send via WhatsApp/],
+    ["/productos/aibot24", /Schedule meetings/],
+    ["/productos/wapp24", /Choose your billing period/],
+    ["/productos/voice24", /Request access to Voice24/],
+  ];
+
+  for (const [path, englishCopy] of pages) {
+    const englishPath = path === "/" ? "/en" : `/en${path}`;
+    const [spanish, english] = await Promise.all([htmlFor(path), htmlFor(englishPath)]);
+    assert.match(spanish, /<html lang="es">/);
+    assert.match(english, /<html lang="en">/);
+    assert.ok(spanish.includes(`href="${englishPath}" hrefLang="en"`), path);
+    assert.ok(english.includes(`href="${path}" hrefLang="es"`), englishPath);
+    assert.equal(new URL(english.match(/rel="canonical" href="([^"]+)"/)?.[1]).pathname, englishPath);
+    assert.equal(new URL(english.match(/rel="alternate" href="([^"]+)" hreflang="en"/)?.[1]).pathname, englishPath);
+    assert.equal(new URL(english.match(/rel="alternate" href="([^"]+)" hreflang="es"/)?.[1]).pathname, path);
+    assert.match(english, englishCopy, englishPath);
+
+    if (path.startsWith("/productos/")) {
+      assert.doesNotMatch(english, /class="site-header"|class="site-footer"/);
+      const product = path.split("/").at(-1);
+      const subtitlesPath = `/products/${product}/explainer-en.vtt`;
+      const englishTrack = english.match(/<track\b[^>]*>/)?.[0] ?? "";
+      const spanishTrack = spanish.match(/<track\b[^>]*>/)?.[0] ?? "";
+      assert.ok(englishTrack.includes(`src="${subtitlesPath}" srcLang="en" label="English"`));
+      assert.ok(spanishTrack.includes(`src="${subtitlesPath}" srcLang="en" label="English"`));
+      assert.match(englishTrack, /\bdefault=/);
+      assert.doesNotMatch(spanishTrack, /\bdefault=/);
+      assert.ok(existsSync(join(process.cwd(), "public", subtitlesPath)));
+    } else {
+      assert.ok(english.includes('href="/en/contacto"'), englishPath);
+    }
+  }
 });

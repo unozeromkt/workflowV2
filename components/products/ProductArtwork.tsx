@@ -1,11 +1,13 @@
 import { BookOpen, Database, MessageSquare, Sparkles, UsersRound } from "lucide-react";
 import { ProductMark } from "./ProductPrimitives";
 import styles from "./ProductArtwork.module.css";
+import { translator, type Locale } from "@/data/locale";
 
-type ArtworkProps = { className?: string };
+type ArtworkProps = { locale: Locale; className?: string };
 
 /** A visual summary of the conversation journey, supplementary to the CTA copy. */
-export function ConversationArtwork({ className = "" }: ArtworkProps) {
+export function ConversationArtwork({ locale, className = "" }: ArtworkProps) {
+  const t = translator(locale);
   return (
     <div className={`${styles.scene} ${styles.conversation} ${className}`} aria-hidden="true">
       <svg className={styles.connectors} viewBox="0 0 440 330" fill="none" preserveAspectRatio="none">
@@ -19,26 +21,27 @@ export function ConversationArtwork({ className = "" }: ArtworkProps) {
 
       <div className={`${styles.messageCard} ${styles.incomingCard}`}>
         <span className={styles.messageIcon}><MessageSquare strokeWidth={1.7} /></span>
-        <span className={styles.messageCopy}><span className={styles.nodeLabel}>Consulta</span><strong>Una nueva consulta</strong></span>
+        <span className={styles.messageCopy}><span className={styles.nodeLabel}>{t("Consulta", "Inquiry")}</span><strong>{t("Una nueva consulta", "A new inquiry")}</strong></span>
         <span className={styles.messageCorner} />
       </div>
 
       <div className={`${styles.messageCard} ${styles.agentCard}`}>
         <span className={styles.messageIcon}><Sparkles strokeWidth={1.7} /></span>
-        <span className={styles.messageCopy}><span className={styles.nodeLabel}>AIBot24</span><strong>Contexto y respuesta</strong></span>
+        <span className={styles.messageCopy}><span className={styles.nodeLabel}>AIBot24</span><strong>{t("Contexto y respuesta", "Context and reply")}</strong></span>
         <span className={styles.agentAccent} />
       </div>
 
       <div className={`${styles.messageCard} ${styles.teamCard}`}>
         <span className={styles.messageIcon}><UsersRound strokeWidth={1.7} /></span>
-        <span className={styles.messageCopy}><span className={styles.nodeLabel}>Siguiente paso</span><strong>Tu equipo continúa</strong></span>
+        <span className={styles.messageCopy}><span className={styles.nodeLabel}>{t("Siguiente paso", "Next step")}</span><strong>{t("Tu equipo continúa", "Your team follows up")}</strong></span>
       </div>
     </div>
   );
 }
 
 /** The actual product identity connected to the three core parts of its ecosystem. */
-export function ProductNetworkArtwork({ className = "" }: ArtworkProps) {
+export function ProductNetworkArtwork({ locale, className = "" }: ArtworkProps) {
+  const t = translator(locale);
   return (
     <div className={`${styles.scene} ${styles.network} ${className}`} aria-hidden="true">
       <svg className={styles.connectors} viewBox="0 0 440 360" fill="none" preserveAspectRatio="none">
@@ -55,11 +58,11 @@ export function ProductNetworkArtwork({ className = "" }: ArtworkProps) {
 
       <div className={`${styles.networkNode} ${styles.knowledgeNode}`}>
         <span className={styles.networkIcon}><BookOpen strokeWidth={1.7} /></span>
-        <strong>Conocimiento</strong>
+        <strong>{t("Conocimiento", "Knowledge")}</strong>
       </div>
       <div className={`${styles.networkNode} ${styles.conversationsNode}`}>
         <span className={styles.networkIcon}><MessageSquare strokeWidth={1.7} /></span>
-        <strong>Conversaciones</strong>
+        <strong>{t("Conversaciones", "Conversations")}</strong>
       </div>
 
       <div className={styles.appTile}>

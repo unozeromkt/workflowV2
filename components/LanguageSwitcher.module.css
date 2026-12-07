@@ -1,0 +1,27 @@
+.switcher {
+  min-block-size: 44px;
+  min-inline-size: 52px;
+  padding-inline: .55rem;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .3rem;
+  border: 1px solid #ffffff40;
+  border-radius: 999px;
+  color: #eef7fb;
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.switcher:hover {
+  border-color: #80e9e9;
+  background: #ffffff14;
+}
+
+.switcher:focus-visible {
+  outline: 2px solid #80e9e9;
+  outline-offset: 3px;
+}

@@ -15,7 +15,7 @@ const serviceSlugs = [
   "consultoria-interdisciplinar",
 ];
 
-const routes = [
+const spanishRoutes = [
   "/",
   "/nosotros",
   "/servicios",
@@ -27,13 +27,21 @@ const routes = [
   "/productos/voice24",
 ];
 
-const redirects = new Map([["/metodologia", "/nosotros#metodologia"]]);
+const routes = [...spanishRoutes, ...spanishRoutes.map((route) => route === "/" ? "/en" : `/en${route}`)];
+const redirects = [
+  { route: "/metodologia", destination: "/nosotros#metodologia", lang: "es", title: "Redirigiendo…", label: "Continuar a la metodología Workflow" },
+  { route: "/en/metodologia", destination: "/en/nosotros#metodologia", lang: "en", title: "Redirecting…", label: "Continue to the Workflow methodology" },
+];
 
 const staticNavigation = `<script data-static-export>document.addEventListener("click",function(event){var target=event.target;var link=target&&target.closest?target.closest("a[href]"):null;if(!link||event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||link.target&&link.target!=="_self")return;var url=new URL(link.href,location.href);if(url.origin!==location.origin)return;if(url.pathname===location.pathname&&url.search===location.search&&url.hash)return;event.preventDefault();event.stopImmediatePropagation();location.assign(url.href);},true);</script>`;
 
 const apacheConfig = `Options -MultiViews
 DirectoryIndex index.html
 ErrorDocument 404 /404.html
+
+<IfModule mod_mime.c>
+  AddType text/vtt .vtt
+</IfModule>
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
@@ -60,6 +68,7 @@ const instructions = `ARCHIVOS ESTATICOS DE WORKFLOW INTERNATIONAL
 3. Sube el contenido de este paquete, no la carpeta contenedora.
 4. Conserva el archivo .htaccess incluido (puede estar oculto en el administrador).
 5. Verifica Inicio, WE ARE, Servicios, Experiencia y Contacto.
+6. Prueba el selector de idioma en el sitio y en las tres paginas de producto.
 
 El formulario de contacto abre WhatsApp y no necesita PHP ni base de datos.
 Este paquete debe instalarse en la raiz del dominio. Si se instala en una subcarpeta,
@@ -103,8 +112,8 @@ for (const route of routes) {
   await writeFile(destination, html);
 }
 
-for (const [route, destination] of redirects) {
-  const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${destination}"><link rel="canonical" href="${destination}"><title>Redirigiendo…</title></head><body><p><a href="${destination}">Continuar a la metodología Workflow</a></p><script>location.replace(${JSON.stringify(destination)});</script></body></html>`;
+for (const { route, destination, lang, title, label } of redirects) {
+  const html = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="refresh" content="0;url=${destination}"><link rel="canonical" href="${destination}"><title>${title}</title></head><body><p><a href="${destination}">${label}</a></p><script>location.replace(${JSON.stringify(destination)});</script></body></html>`;
   const target = join(outputDir, route.slice(1), "index.html");
   await mkdir(dirname(target), { recursive: true });
   await writeFile(target, html);
@@ -122,4 +131,4 @@ for (const route of routes) {
 }
 
 console.log(`Exportacion estatica lista en ${outputDir}`);
-console.log(`${routes.length} paginas, ${redirects.size} redireccion y pagina 404 generadas.`);
+console.log(`${routes.length} paginas, ${redirects.length} redirecciones y pagina 404 generadas.`);

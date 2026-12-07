@@ -1,5 +1,6 @@
 import { Building2, CarFront, Headset, HeartPulse, Layers3 } from "lucide-react";
 import styles from "./UseCaseCards.module.css";
+import { translator, type Locale } from "@/data/locale";
 
 function PropertyMotif() {
   return (
@@ -73,55 +74,55 @@ function ContactMotif() {
   );
 }
 
-const cases = [
-  {
-    sector: "Inmobiliarias",
-    headline: "De una consulta a una visita.",
-    description: "Identifica preferencias, zona y presupuesto. Facilita una reunión con el asesor que puede acompañar al prospecto.",
-    tags: ["Preferencias", "Presupuesto", "Visitas"],
-    Icon: Building2,
-    Motif: PropertyMotif,
-    className: styles.property,
-  },
-  {
-    sector: "Clínicas",
-    headline: "Más agilidad para coordinar una cita.",
-    description: "Responde consultas administrativas sobre horarios y servicios. Facilita citas y deriva consultas clínicas a una persona, sin ofrecer asesoramiento médico.",
-    tags: ["Consultas administrativas", "Citas"],
-    Icon: HeartPulse,
-    Motif: ClinicMotif,
-    className: styles.clinic,
-  },
-  {
-    sector: "Concesionarios",
-    headline: "El interés de compra, bien encaminado.",
-    description: "Recopila el tipo de vehículo, las preferencias y el presupuesto para conectar al prospecto con tu equipo comercial.",
-    tags: ["Preferencias", "Derivación comercial"],
-    Icon: CarFront,
-    Motif: VehicleMotif,
-    className: styles.vehicle,
-  },
-  {
-    sector: "Servicios profesionales",
-    headline: "Llega a la reunión con contexto.",
-    description: "Recopila las necesidades del cliente y facilita una primera conversación con el especialista adecuado.",
-    tags: ["Necesidades del cliente", "Reuniones"],
-    Icon: Layers3,
-    Motif: ProfessionalMotif,
-    className: `${styles.professional} ${styles.wide}`,
-  },
-  {
-    sector: "Centros de contacto",
-    headline: "Más espacio para el criterio humano.",
-    description: "Atiende preguntas recurrentes, organiza conversaciones y facilita derivaciones al equipo humano.",
-    tags: ["Consultas frecuentes", "Atención humana"],
-    Icon: Headset,
-    Motif: ContactMotif,
-    className: `${styles.contact} ${styles.wide}`,
-  },
-];
-
-export function UseCaseCards() {
+export function UseCaseCards({ locale }: { locale: Locale }) {
+  const t = translator(locale);
+  const cases = [
+    {
+      sector: t("Inmobiliarias", "Real estate agencies"),
+      headline: t("De una consulta a una visita.", "From inquiry to property viewing."),
+      description: t("Identifica preferencias, zona y presupuesto. Facilita una reunión con el asesor que puede acompañar al prospecto.", "Identify preferences, area and budget. Help the prospect book a meeting with the right advisor."),
+      tags: [t("Preferencias", "Preferences"), t("Presupuesto", "Budget"), t("Visitas", "Viewings")],
+      Icon: Building2,
+      Motif: PropertyMotif,
+      className: styles.property,
+    },
+    {
+      sector: t("Clínicas", "Clinics"),
+      headline: t("Más agilidad para coordinar una cita.", "An easier way to book appointments."),
+      description: t("Responde consultas administrativas sobre horarios y servicios. Facilita citas y deriva consultas clínicas a una persona, sin ofrecer asesoramiento médico.", "Answer administrative questions about hours and services. Help with appointment booking and refer clinical questions to a person, without giving medical advice."),
+      tags: [t("Consultas administrativas", "Administrative inquiries"), t("Citas", "Appointments")],
+      Icon: HeartPulse,
+      Motif: ClinicMotif,
+      className: styles.clinic,
+    },
+    {
+      sector: t("Concesionarios", "Dealerships"),
+      headline: t("El interés de compra, bien encaminado.", "Move buyers toward the right vehicle."),
+      description: t("Recopila el tipo de vehículo, las preferencias y el presupuesto para conectar al prospecto con tu equipo comercial.", "Gather vehicle type, preferences and budget to connect the prospect to your sales team."),
+      tags: [t("Preferencias", "Preferences"), t("Derivación comercial", "Sales handoff")],
+      Icon: CarFront,
+      Motif: VehicleMotif,
+      className: styles.vehicle,
+    },
+    {
+      sector: t("Servicios profesionales", "Professional services"),
+      headline: t("Llega a la reunión con contexto.", "Go into each meeting prepared."),
+      description: t("Recopila las necesidades del cliente y facilita una primera conversación con el especialista adecuado.", "Gather customer requirements and help arrange a first conversation with the right specialist."),
+      tags: [t("Necesidades del cliente", "Customer needs"), t("Reuniones", "Meetings")],
+      Icon: Layers3,
+      Motif: ProfessionalMotif,
+      className: `${styles.professional} ${styles.wide}`,
+    },
+    {
+      sector: t("Centros de contacto", "Contact centers"),
+      headline: t("Más espacio para el criterio humano.", "Give your team more time to help."),
+      description: t("Atiende preguntas recurrentes, organiza conversaciones y facilita derivaciones al equipo humano.", "Answer recurring questions, organize conversations and hand off to your team as needed."),
+      tags: [t("Consultas frecuentes", "Frequently asked questions"), t("Atención humana", "Human support")],
+      Icon: Headset,
+      Motif: ContactMotif,
+      className: `${styles.contact} ${styles.wide}`,
+    },
+  ];
   return (
     <div className={styles.grid}>
       {cases.map(({ sector, headline, description, tags, Icon, Motif, className }) => (
@@ -133,7 +134,7 @@ export function UseCaseCards() {
           <div className={styles.motif} aria-hidden="true"><Motif /></div>
           <h3 className={styles.headline}>{headline}</h3>
           <p className={styles.description}>{description}</p>
-          <ul className={styles.tags} aria-label={`Aplicaciones para ${sector.toLocaleLowerCase("es")}`}>
+          <ul className={styles.tags} aria-label={t(`Aplicaciones para ${sector.toLocaleLowerCase("es")}`, `Use cases for ${sector.toLocaleLowerCase("en")}`)}>
             {tags.map(tag => <li key={tag}>{tag}</li>)}
           </ul>
         </article>

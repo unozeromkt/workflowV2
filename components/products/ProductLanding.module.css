@@ -248,7 +248,7 @@
   .heroProduct { max-inline-size: 740px; inline-size: 100%; margin-inline: auto; }
   .heroTrust { gap: 1rem; font-size: .8125rem; }
   .heroTrust>span { flex-direction: column; text-align: center; gap: .5rem; padding-inline: .5rem; }
-  .productNav { gap: 1.25rem; }
+  .productNav { gap: 1rem; }
   .productNavLinks { gap: 1rem; font-size: .8125rem; }
   .productNav>.button { padding-inline: 1rem; }
   .headingRow { gap: 2rem; }

@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { Lottie } from "lottie-react";
 import animationData from "@/data/live-chatbot.json";
+import { translator, type Locale } from "@/data/locale";
 
-export function HeroLottie() {
+export function HeroLottie({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   const [reduceMotion, setReduceMotion] = useState(false);
 
   useEffect(() => {
@@ -16,7 +18,7 @@ export function HeroLottie() {
   }, []);
 
   return (
-    <div className="hero-lottie" role="img" aria-label="Asistente virtual animado">
+    <div className="hero-lottie" role="img" aria-label={t("Asistente virtual animado", "Animated virtual assistant")}>
       <Lottie
         src={animationData}
         autoplay={!reduceMotion}

@@ -6,7 +6,7 @@ Revisión de fuentes: 4 de diciembre de 2026.
 
 - Brief aportado por el usuario: `/Users/armndob/Downloads/Voice24_Landing_Brief.md`.
 - Cinco capturas aportadas por el usuario: Inicio, Números & SIP, Centralita PBX, IA de voz e Historial CDR. Los originales y dimensiones de exportación figuran en `outputs/voice24/assets.json`.
-- Video aportado por el usuario: `Voice24_explainer_ES_16x9.mp4`, 75,6 segundos, 1920 × 1080, H.264/AAC. Se conserva sin recodificar (10.623.675 bytes), con metadatos MP4 antes del contenido para reproducción progresiva. La portada WebP de 92.272 bytes procede del segundo 17,133. El video contiene subtítulos en español integrados en la imagen.
+- Video aportado por el usuario: `Voice24_explainer_ES_16x9.mp4`, 75,6 segundos, 1920 × 1080, H.264/AAC. Se conserva sin recodificar (10.623.675 bytes), con metadatos MP4 antes del contenido para reproducción progresiva. La portada WebP de 92.272 bytes procede del segundo 17,133. El video contiene subtítulos en español integrados en la imagen. En la landing en inglés, el reproductor activa por defecto una pista WebVTT con la traducción de la narración, situada por encima de los subtítulos originales.
 - Catálogo público del desarrollador: <https://www.bitrix24.com/apps/partner/11605791/>. La página consultada muestra WApp24 y AIBot24; no se identificó una ficha pública específica de Voice24. No se accedió al portal privado.
 
 ## Destino de la acción principal

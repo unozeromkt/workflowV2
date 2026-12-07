@@ -66,7 +66,7 @@ El usuario aportó `AIBot24_explainer_ES_16x9.mp4`, incorporado como `public/pro
 
 `HeroVideo` presenta el video en el hero con relación 16:9, sin borde exterior, `preload="none"` y `playsInline`. El usuario inicia la reproducción con un botón accesible por teclado; al reproducir se muestran los controles nativos. El componente contempla carga, error con reintento y volver a reproducir al terminar. No hay reproducción automática. El botón translúcido mide 60 px (56 px en móvil) y lo rodean ondas pequeñas y transparentes con un ciclo continuo de 3,6 segundos, animando únicamente transformación y opacidad. Un control visible permite pausar y reactivar la animación; con la preferencia de movimiento reducido los círculos permanecen estáticos y ese control se oculta.
 
-Se eliminó el bloque posterior «Próximamente». El archivo contiene titulares y texto visual en las escenas, pero no incluye una pista independiente de subtítulos; tampoco se ha aportado un WebVTT ni verificado una transcripción completa del audio. Esos textos visuales no se presentan como subtítulos completos. Para añadirlos, incorporar un `.vtt` validado y pasar su ruta mediante la propiedad opcional `captions` de `HeroVideo`; actualmente no se renderiza una pista inexistente.
+Se eliminó el bloque posterior «Próximamente». El archivo conserva los titulares y la narración en español. El reproductor ofrece una pista WebVTT que traduce la narración al inglés y la activa por defecto en la landing en inglés.
 
 ## Idioma y medición
 
